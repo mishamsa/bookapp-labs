@@ -1,0 +1,58 @@
+package sumdu.edu.ua.web.controller;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import sumdu.edu.ua.core.domain.Book;
+import sumdu.edu.ua.core.exception.ValidationException;
+import sumdu.edu.ua.core.service.CatalogService;
+
+import java.time.Year;
+
+/** Форма додавання книги. */
+@Controller
+public class BookFormController {
+
+    private static final Logger log = LoggerFactory.getLogger(BookFormController.class);
+
+    private final CatalogService catalog;
+
+    public BookFormController(CatalogService catalog) {
+        this.catalog = catalog;
+    }
+
+    /** Форма може заповнити лише ці поля, id із запиту ігнорується. */
+    @InitBinder("book")
+    void allowOnlyFormFields(WebDataBinder binder) {
+        binder.setAllowedFields("title", "author", "year");
+    }
+
+    @GetMapping("/books/add")
+    public String form(Model model) {
+        model.addAttribute("book", new Book(null, "", "", Year.now().getValue()));
+        return "book-form";
+    }
+
+    @PostMapping("/books/add")
+    public String add(@ModelAttribute("book") Book book, BindingResult result) {
+        if (result.hasErrors()) {
+            return "book-form";
+        }
+        try {
+            Book saved = catalog.addBook(book);
+            log.info("Book added: id={}", saved.getId());
+        } catch (ValidationException e) {
+            log.warn("Book rejected: {}", e.getMessage());
+            result.reject("form.invalid");
+            return "book-form";
+        }
+        return "redirect:/books?sort=id,desc";
+    }
+}

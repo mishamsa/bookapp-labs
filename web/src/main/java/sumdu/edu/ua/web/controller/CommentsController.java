@@ -2,19 +2,14 @@ package sumdu.edu.ua.web.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.service.CommentService;
-import sumdu.edu.ua.web.dto.CommentRequest;
 
-/** Додавання та видалення відгуків. */
-@RestController
+/** Форми відгуків на сторінці книги. */
+@Controller
 public class CommentsController {
 
     private static final Logger log = LoggerFactory.getLogger(CommentsController.class);
@@ -26,18 +21,16 @@ public class CommentsController {
     }
 
     @PostMapping("/comments")
-    @ResponseStatus(HttpStatus.CREATED)
-    public Comment add(@RequestBody CommentRequest request) {
-        Comment saved = comments.add(request.bookId(), request.author(), request.text());
-        log.info("Comment added: id={}, bookId={}, length={}",
-                saved.getId(), saved.getBookId(), saved.getText().length());
-        return saved;
+    public String add(@RequestParam long bookId, @RequestParam String author, @RequestParam String text) {
+        Comment saved = comments.add(bookId, author, text);
+        log.info("Comment added: id={}, bookId={}", saved.getId(), bookId);
+        return "redirect:/books/" + bookId;
     }
 
-    @DeleteMapping("/books/{bookId}/comments/{commentId}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long bookId, @PathVariable long commentId) {
+    @PostMapping("/comments/delete")
+    public String delete(@RequestParam long bookId, @RequestParam long commentId) {
         comments.delete(bookId, commentId);
         log.info("Comment deleted: id={}, bookId={}", commentId, bookId);
+        return "redirect:/books/" + bookId;
     }
 }

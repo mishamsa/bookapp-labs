@@ -1,6 +1,6 @@
 # BookApp: каталог книг
 
-Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 5: Spring MVC.
+Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 6: шаблони Thymeleaf, форми та локалізація.
 
 ## Модулі
 
@@ -21,21 +21,29 @@ mvn install
 java -jar web/target/web-1.0.0.jar
 ```
 
-API: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
+Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
 
 ## Ендпоїнти
+
+Сторінки (Thymeleaf, мова за заголовком `Accept-Language`: українська або англійська):
 
 | Метод | Шлях | Опис |
 |---|---|---|
 | GET | `/books?q=&page=0&size=5&sort=title,desc` | Список книг |
-| GET | `/books/{id}` | Книга з відгуками |
-| POST | `/books` | Додати книгу, тіло `{"title", "author", "year"}` |
-| PUT | `/books/{id}` | Оновити книгу |
-| DELETE | `/books/{id}` | Видалити книгу разом із відгуками |
-| POST | `/comments` | Додати відгук, тіло `{"bookId", "author", "text"}` |
-| DELETE | `/books/{bookId}/comments/{commentId}` | Видалити відгук протягом 24 годин |
+| GET | `/books/{id}` | Сторінка книги з відгуками |
+| GET, POST | `/books/add` | Форма додавання книги |
+| POST | `/comments`, `/comments/delete` | Додати або видалити відгук |
 
-Помилки 400, 404, 409 і 500 мають формат `{"status", "error", "message", "path"}`.
+REST API:
+
+| Метод | Шлях | Опис |
+|---|---|---|
+| GET, POST | `/api/books` | Список книг, додавання книги |
+| GET, PUT, DELETE | `/api/books/{id}` | Одна книга |
+| POST | `/api/comments` | Додати відгук |
+| DELETE | `/api/books/{bookId}/comments/{commentId}` | Видалити відгук протягом 24 годин |
+
+Помилки API мають формат `{"status", "error", "message", "path"}`.
 
 ## Використання ШІ
 

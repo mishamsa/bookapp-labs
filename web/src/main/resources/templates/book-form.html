@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{form.add})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{form.add}">Додавання книги</h1>
+<form th:action="@{/books/add}" th:object="${book}" method="post">
+  <p class="error" role="alert" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}">Помилка</p>
+  <label><span th:text="#{book.title}">Назва</span> <input th:field="*{title}" maxlength="255"></label>
+  <label><span th:text="#{book.author}">Автор</span> <input th:field="*{author}" maxlength="255"></label>
+  <label><span th:text="#{book.year}">Рік</span> <input th:field="*{year}" inputmode="numeric"></label>
+  <p class="error" role="alert" th:if="${#fields.hasErrors('year')}" th:errors="*{year}">Помилка року</p>
+  <button th:text="#{form.save}">Зберегти</button>
+</form>
+</body>
+</html>

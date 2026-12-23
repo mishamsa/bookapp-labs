@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{app.title}">Каталог книг</h1>
+<form th:action="@{/books}" method="get">
+  <input name="q" th:value="${q}" th:placeholder="#{books.search.hint}" th:attr="aria-label=#{books.search.hint}">
+  <button th:text="#{books.search}">Знайти</button>
+</form>
+<p th:if="${books.items().isEmpty()}" th:text="#{books.empty}">Немає книг</p>
+<div th:unless="${books.items().isEmpty()}">
+  <table>
+    <tr>
+      <th><a th:href="@{/books(q=${q},sort='title')}" th:text="#{book.title}">Назва</a></th>
+      <th><a th:href="@{/books(q=${q},sort='author')}" th:text="#{book.author}">Автор</a></th>
+      <th><a th:href="@{/books(q=${q},sort='year')}" th:text="#{book.year}">Рік</a></th>
+    </tr>
+    <tr th:each="book : ${books.items()}">
+      <td><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}">Кобзар</a></td>
+      <td th:text="${book.author}">Тарас Шевченко</td>
+      <td th:text="${book.year}">1840</td>
+    </tr>
+  </table>
+  <p>
+    <span th:text="#{books.total(${books.total()})}">Усього: 7</span>.
+    <span th:text="#{books.pages}">Сторінки:</span>
+    <th:block th:each="i : ${#numbers.sequence(0, books.totalPages() - 1)}">
+      <strong th:if="${i == books.page()}" th:text="${i + 1}">1</strong>
+      <a th:unless="${i == books.page()}" th:text="${i + 1}"
+         th:href="@{/books(q=${q},page=${i},size=${books.size()},sort=${sort})}">2</a>
+    </th:block>
+  </p>
+</div>
+</body>
+</html>

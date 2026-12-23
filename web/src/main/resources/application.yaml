@@ -5,6 +5,11 @@ spring:
     url: jdbc:h2:file:./data/books;AUTO_SERVER=TRUE
     username: sa
     password: ""
+  messages:
+    basename: messages
+    encoding: UTF-8
+    # Для мов без перекладу використовується messages.properties (українська)
+    fallback-to-system-locale: false
   sql:
     init:
       mode: always

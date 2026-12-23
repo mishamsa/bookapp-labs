@@ -22,15 +22,15 @@ import sumdu.edu.ua.web.dto.BookDetails;
 
 /** Операції з каталогом книг у форматі JSON. */
 @RestController
-@RequestMapping("/books")
-public class BooksController {
+@RequestMapping("/api/books")
+public class BooksApiController {
 
-    private static final Logger log = LoggerFactory.getLogger(BooksController.class);
+    private static final Logger log = LoggerFactory.getLogger(BooksApiController.class);
 
     private final CatalogService catalog;
     private final CommentService comments;
 
-    public BooksController(CatalogService catalog, CommentService comments) {
+    public BooksApiController(CatalogService catalog, CommentService comments) {
         this.catalog = catalog;
         this.comments = comments;
     }

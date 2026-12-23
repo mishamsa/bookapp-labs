@@ -19,17 +19,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:controllers")
 @AutoConfigureMockMvc
-class ControllersTest {
+class ApiControllersTest {
 
     @Autowired
     private MockMvc mvc;
 
     @Test
     void listsBooksAndReturnsBookWithComments() throws Exception {
-        mvc.perform(get("/books").param("q", "франко"))
+        mvc.perform(get("/api/books").param("q", "франко"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].title").value("Захар Беркут"));
-        mvc.perform(get("/books/1"))
+        mvc.perform(get("/api/books/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.book.title").value("Кобзар"))
                 .andExpect(jsonPath("$.comments[0].createdAt").isString());
@@ -37,10 +37,10 @@ class ControllersTest {
 
     @Test
     void createsUpdatesAndDeletesBook() throws Exception {
-        String location = mvc.perform(json(post("/books"), "{\"title\":\"Нова\",\"author\":\"Автор\",\"year\":2020}"))
+        String location = mvc.perform(json(post("/api/books"), "{\"title\":\"Нова\",\"author\":\"Автор\",\"year\":2020}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
-                .replaceAll(".*\"id\":(\\d+).*", "/books/$1");
+                .replaceAll(".*\"id\":(\\d+).*", "/api/books/$1");
         mvc.perform(json(put(location), "{\"title\":\"Інша\",\"author\":\"Автор\",\"year\":2021}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title").value("Інша"));
@@ -50,20 +50,19 @@ class ControllersTest {
 
     @Test
     void addsComment() throws Exception {
-        mvc.perform(json(post("/comments"), "{\"bookId\":2,\"author\":\"Олена\",\"text\":\"Гарна книга\"}"))
+        mvc.perform(json(post("/api/comments"), "{\"bookId\":2,\"author\":\"Олена\",\"text\":\"Гарна книга\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber());
     }
 
     @Test
     void mapsErrorsToStatusCodes() throws Exception {
-        mvc.perform(get("/books/abc")).andExpect(status().isBadRequest());
-        mvc.perform(get("/books/999")).andExpect(status().isNotFound());
-        mvc.perform(get("/unknown")).andExpect(status().isNotFound());
-        mvc.perform(delete("/books")).andExpect(status().isMethodNotAllowed());
-        mvc.perform(delete("/books/1/comments/1")).andExpect(status().isConflict());
-        mvc.perform(json(post("/books"), "{broken")).andExpect(status().isBadRequest());
-        mvc.perform(json(post("/books"), "{\"title\":\"\",\"author\":\"A\",\"year\":1}"))
+        mvc.perform(get("/api/books/abc")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/books/999")).andExpect(status().isNotFound());
+        mvc.perform(delete("/api/books")).andExpect(status().isMethodNotAllowed());
+        mvc.perform(delete("/api/books/1/comments/1")).andExpect(status().isConflict());
+        mvc.perform(json(post("/api/books"), "{broken")).andExpect(status().isBadRequest());
+        mvc.perform(json(post("/api/books"), "{\"title\":\"\",\"author\":\"A\",\"year\":1}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("title is required"));
     }

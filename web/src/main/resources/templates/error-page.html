@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{error.title(${code})})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{error.title(${code})}">Помилка 404</h1>
+<p th:text="${#messages.msgOrNull('error.' + code)} ?: #{error.500}">Опис помилки</p>
+<p><a th:href="@{/books}" th:text="#{error.back}">Повернутися до каталогу</a></p>
+</body>
+</html>

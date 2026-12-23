@@ -3,11 +3,13 @@ package sumdu.edu.ua.web.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import sumdu.edu.ua.core.exception.CommentTooOldException;
@@ -15,8 +17,9 @@ import sumdu.edu.ua.core.exception.NotFoundException;
 import sumdu.edu.ua.core.exception.ValidationException;
 import sumdu.edu.ua.web.dto.ApiError;
 
-/** Перетворює винятки на HTTP-відповіді з кодом і JSON. */
-@RestControllerAdvice
+/** Помилки REST API: код відповіді та JSON. */
+@RestControllerAdvice(annotations = RestController.class)
+@Order(1)
 public class ApiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);

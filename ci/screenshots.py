@@ -31,12 +31,10 @@ def terminal_shots(page):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, "ci")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")
-        page = browser.new_page(viewport={"width": 1000, "height": 300}, locale="uk-UA")
-        for arg in sys.argv[1:]:
-            name, path = arg.split("=", 1)
-            page.goto(BASE + path)
-            page.screenshot(path=OUT / f"{name}.png", full_page=True)
-        terminal_shots(page)
+        import scenario
+        scenario.run(browser, BASE, OUT)
+        terminal_shots(browser.new_page(viewport={"width": 1000, "height": 300}))
         browser.close()
