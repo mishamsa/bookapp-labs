@@ -1,0 +1,42 @@
+name: build
+on:
+  push:
+    branches-ignore: ['ci-results/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Download dependencies
+        # Maven Central інколи відповідає 429, тому повторюємо з паузою
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B -ntp -q -DskipTests install && exit 0
+            sleep $((i * 45))
+          done
+          exit 1
+      - name: Build and test
+        run: |
+          set -o pipefail
+          mkdir -p out
+          mvn -B -ntp install | tee out/tests.log
+      - name: Run and take screenshots
+        run: |
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate
+          pip -q install playwright
+          bash ci/check.sh
+      - name: Publish results
+        if: always()
+        run: |
+          cd out
+          git init -q -b results
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Results of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "results:ci-results/${GITHUB_REF_NAME}"

@@ -1,0 +1,58 @@
+package sumdu.edu.ua.persistence;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import sumdu.edu.ua.core.domain.Book;
+import sumdu.edu.ua.core.domain.Comment;
+import sumdu.edu.ua.core.domain.Page;
+import sumdu.edu.ua.core.domain.PageRequest;
+import sumdu.edu.ua.core.port.CatalogRepositoryPort;
+import sumdu.edu.ua.core.port.CommentRepositoryPort;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class JdbcRepositoriesTest {
+
+    private CatalogRepositoryPort books;
+    private CommentRepositoryPort comments;
+
+    @BeforeEach
+    void openFreshDatabase() {
+        var provider = new JdbcRepositoryProvider("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
+        books = provider.catalog();
+        comments = provider.comments();
+    }
+
+    @Test
+    void searchesByTitleOrAuthorIgnoringCase() {
+        Page<Book> page = books.search("іван", PageRequest.of(0, 10, "year"));
+        assertEquals(List.of("Захар Беркут", "Тигролови"), page.items().stream().map(Book::getTitle).toList());
+    }
+
+    @Test
+    void treatsWildcardsAsPlainText() {
+        assertEquals(0, books.search("%", PageRequest.of(0, 10, "id")).total());
+    }
+
+    @Test
+    void returnsRequestedPageInRequestedOrder() {
+        Page<Book> page = books.search("", PageRequest.of(1, 5, "year,desc"));
+        assertEquals(7, page.total());
+        assertEquals(2, page.totalPages());
+        assertEquals(List.of(1883, 1840), page.items().stream().map(Book::getYear).toList());
+    }
+
+    @Test
+    void addsFindsAndDeletesComment() {
+        Comment saved = comments.add(new Comment(null, 2, "Олена", "Гарна книга", Instant.now()));
+        assertEquals(1, comments.findByBook(2).size());
+        assertTrue(comments.find(1, saved.getId()).isEmpty(), "comment belongs to another book");
+        comments.delete(2, saved.getId());
+        assertTrue(comments.find(2, saved.getId()).isEmpty());
+    }
+}
