@@ -1,4 +1,4 @@
-"""Знімає сторінки застосунку та справжній вивід терміналу."""
+"""Знімає справжній вивід терміналу і, за потреби, сторінки: name=/path."""
 import html
 import re
 import sys
@@ -21,18 +21,23 @@ def terminal(page, name, lines):
     page.screenshot(path=OUT / name, full_page=True)
 
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
-    page = browser.new_page(viewport={"width": 1000, "height": 300}, locale="uk-UA")
-    if sys.argv[1] == "pages":
-        for name, path in {"books": "/books?sort=title", "search": "/books?q=іван", "book": "/books/1"}.items():
+def terminal_shots(page):
+    terminal(page, "requests.png", read("requests.txt"))
+    # Записи самого застосунку: класи з пакетів sumdu.edu.ua
+    log = [l for l in read("app.log") if re.match(r"\S+ +(INFO|WARN|ERROR) +app ", l)]
+    terminal(page, "log.png", log)
+    tests = [l for l in read("tests.log")
+             if re.search(r"Tests run.*(in|[^,]$)|Reactor Summary|SUCCESS|FAIL", l) and "Time" in l + "Time" * ("Tests" not in l)]
+    terminal(page, "tests.png", ["$ mvn install"] + tests)
+
+
+if __name__ == "__main__":
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome")
+        page = browser.new_page(viewport={"width": 1000, "height": 300}, locale="uk-UA")
+        for arg in sys.argv[1:]:
+            name, path = arg.split("=", 1)
             page.goto(BASE + path)
             page.screenshot(path=OUT / f"{name}.png", full_page=True)
-    else:
-        terminal(page, "requests.png", read("requests.txt"))
-        log = [l for l in read("app.log") if re.match(r"\d\d:\d\d:\d\d\.\d+ (INFO|WARN|ERROR)", l)
-               or re.match(r"(Caused by|sumdu\.edu\.ua\.persistence\.\w+Exception)", l)]
-        terminal(page, "log.png", log)
-        tests = [l for l in read("tests.log") if re.search(r"Tests run|Running|Reactor Summary|SUCCESS|FAIL", l)]
-        terminal(page, "tests.png", ["$ mvn install"] + tests)
-    browser.close()
+        terminal_shots(page)
+        browser.close()

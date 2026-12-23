@@ -4,7 +4,6 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import jakarta.servlet.http.HttpServlet;
 import sumdu.edu.ua.core.port.CatalogRepositoryPort;
 import sumdu.edu.ua.core.port.CommentRepositoryPort;
 
@@ -31,9 +30,9 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAnyPackage("..web..", "..persistence..");
 
     @ArchTest
-    static final ArchRule servlets_live_only_in_web = classes()
-            .that().areAssignableTo(HttpServlet.class)
-            .should().resideInAPackage("..web..");
+    static final ArchRule javalin_is_used_only_in_web = noClasses()
+            .that().resideOutsideOfPackage("..web..")
+            .should().dependOnClassesThat().resideInAPackage("io.javalin..");
 
     @ArchTest
     static final ArchRule repositories_live_only_in_persistence = classes()

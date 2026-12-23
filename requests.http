@@ -1,0 +1,26 @@
+### Список книг
+GET http://localhost:8080/api/books?q=іван&sort=year,desc
+
+### Одна книга
+GET http://localhost:8080/api/books/1
+
+### Відгуки книги
+GET http://localhost:8080/api/books/1/comments
+
+### Додати відгук
+POST http://localhost:8080/api/books/1/comments
+Content-Type: application/json
+
+{"author": "Олена", "text": "Чудове видання!"}
+
+### Видалити новий відгук
+DELETE http://localhost:8080/api/books/1/comments/2
+
+### Старий відгук: 409
+DELETE http://localhost:8080/api/books/1/comments/1
+
+### Некоректний параметр: 400
+GET http://localhost:8080/api/books?size=abc
+
+### Немає книги: 404
+GET http://localhost:8080/api/books/999
