@@ -10,6 +10,7 @@ import sumdu.edu.ua.core.service.CommentService;
 import sumdu.edu.ua.core.service.UserService;
 
 import java.security.Principal;
+import java.time.Instant;
 
 /** Форми відгуків на сторінці книги. */
 @Controller
@@ -33,8 +34,9 @@ public class CommentsController {
     }
 
     @PostMapping("/comments/delete")
-    public String delete(@RequestParam long bookId, @RequestParam long commentId) {
-        comments.delete(bookId, commentId);
+    public String delete(@RequestParam long bookId, @RequestParam long commentId,
+                         @RequestParam(required = false) Instant createdAt) {
+        comments.delete(bookId, commentId, createdAt);
         log.info("Comment deleted: id={}, bookId={}", commentId, bookId);
         return "redirect:/books/" + bookId;
     }

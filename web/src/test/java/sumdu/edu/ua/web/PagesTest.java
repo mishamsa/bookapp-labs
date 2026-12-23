@@ -15,6 +15,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -87,6 +88,13 @@ class PagesTest {
                 .andExpect(content().string(containsString("Error 404")));
         mvc.perform(get("/unknown")).andExpect(status().isNotFound());
         mvc.perform(post("/comments/delete").with(csrf()).param("bookId", "1").param("commentId", "1"))
-                .andExpect(status().isConflict());
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void returnsToBookWithMessageWhenTextIsForbidden() throws Exception {
+        mvc.perform(post("/comments").with(csrf()).param("bookId", "1").param("text", "Це СПАМ"))
+                .andExpect(redirectedUrl("/books/1"))
+                .andExpect(flash().attribute("commentError", "Коментар містить заборонене слово: спам"));
     }
 }

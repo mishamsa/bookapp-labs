@@ -62,11 +62,11 @@ class ApiControllersTest {
         mvc.perform(get("/api/books/abc")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/books/999")).andExpect(status().isNotFound());
         mvc.perform(delete("/api/books")).andExpect(status().isMethodNotAllowed());
-        mvc.perform(delete("/api/books/1/comments/1")).andExpect(status().isConflict());
+        mvc.perform(delete("/api/books/1/comments/1")).andExpect(status().isBadRequest());
         mvc.perform(json(post("/api/books"), "{broken")).andExpect(status().isBadRequest());
         mvc.perform(json(post("/api/books"), "{\"title\":\"\",\"author\":\"A\",\"year\":1}"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("title is required"));
+                .andExpect(jsonPath("$.error").value("title is required"));
     }
 
     private static MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {

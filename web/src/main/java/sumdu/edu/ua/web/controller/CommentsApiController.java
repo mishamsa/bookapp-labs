@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import sumdu.edu.ua.core.domain.Comment;
@@ -15,6 +16,7 @@ import sumdu.edu.ua.core.service.UserService;
 import sumdu.edu.ua.web.dto.CommentRequest;
 
 import java.security.Principal;
+import java.time.Instant;
 
 /** Додавання та видалення відгуків. */
 @RestController
@@ -41,8 +43,9 @@ public class CommentsApiController {
 
     @DeleteMapping("/api/books/{bookId}/comments/{commentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long bookId, @PathVariable long commentId) {
-        comments.delete(bookId, commentId);
+    public void delete(@PathVariable long bookId, @PathVariable long commentId,
+                       @RequestParam(required = false) Instant createdAt) {
+        comments.delete(bookId, commentId, createdAt);
         log.info("Comment deleted: id={}, bookId={}", commentId, bookId);
     }
 }

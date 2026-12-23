@@ -13,12 +13,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import sumdu.edu.ua.core.exception.CommentTooOldException;
 import sumdu.edu.ua.core.exception.NotFoundException;
 import sumdu.edu.ua.core.exception.ValidationException;
 import sumdu.edu.ua.web.dto.ApiError;
 
-/** Помилки REST API: код відповіді та JSON. */
+/** Решта помилок REST API, яких немає в GlobalApiExceptionHandler. */
 @RestControllerAdvice(annotations = RestController.class)
 @Order(1)
 public class ApiExceptionHandler {
@@ -45,11 +44,6 @@ public class ApiExceptionHandler {
         return clientError(HttpStatus.NOT_FOUND, e.getMessage(), request);
     }
 
-    @ExceptionHandler(CommentTooOldException.class)
-    public ResponseEntity<ApiError> tooOld(CommentTooOldException e, HttpServletRequest request) {
-        return clientError(HttpStatus.CONFLICT, e.getMessage(), request);
-    }
-
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiError> forbidden(AccessDeniedException e, HttpServletRequest request) {
         return clientError(HttpStatus.FORBIDDEN, e.getMessage(), request);
@@ -63,16 +57,11 @@ public class ApiExceptionHandler {
             return clientError(status, response.getBody().getDetail(), request);
         }
         log.error("{} {} -> 500", request.getMethod(), request.getRequestURI(), e);
-        return error(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error", request);
+        return ResponseEntity.internalServerError().body(new ApiError("Unexpected server error"));
     }
 
     private static ResponseEntity<ApiError> clientError(HttpStatus status, String message, HttpServletRequest request) {
         log.warn("{} {} -> {}: {}", request.getMethod(), request.getRequestURI(), status.value(), message);
-        return error(status, message, request);
-    }
-
-    private static ResponseEntity<ApiError> error(HttpStatus status, String message, HttpServletRequest request) {
-        return ResponseEntity.status(status)
-                .body(new ApiError(status.value(), status.getReasonPhrase(), message, request.getRequestURI()));
+        return ResponseEntity.status(status).body(new ApiError(message));
     }
 }

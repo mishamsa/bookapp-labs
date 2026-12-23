@@ -20,11 +20,13 @@
     <form sec:authorize="hasRole('ADMIN')" th:action="@{/comments/delete}" method="post">
       <input type="hidden" name="bookId" th:value="${book.id}">
       <input type="hidden" name="commentId" th:value="${comment.id}">
+      <input type="hidden" name="createdAt" th:value="${comment.createdAt}">
       <button th:text="#{comments.delete}">Видалити</button>
     </form>
   </li>
 </ul>
 <h2 th:text="#{comments.new}">Новий відгук</h2>
+<p class="error" role="alert" th:if="${commentError}" th:text="${commentError}">Помилка</p>
 <form th:action="@{/comments}" method="post">
   <input type="hidden" name="bookId" th:value="${book.id}">
   <label><span th:text="#{comments.text}">Текст</span> <textarea name="text" rows="3" maxlength="1000" required></textarea></label>

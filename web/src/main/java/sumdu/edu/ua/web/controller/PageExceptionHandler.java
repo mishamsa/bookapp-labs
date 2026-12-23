@@ -11,7 +11,8 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.ModelAndView;
-import sumdu.edu.ua.core.exception.CommentTooOldException;
+import org.springframework.web.servlet.support.RequestContextUtils;
+import sumdu.edu.ua.core.exception.InvalidCommentTextException;
 import sumdu.edu.ua.core.exception.NotFoundException;
 import sumdu.edu.ua.core.exception.ValidationException;
 
@@ -35,6 +36,15 @@ public class PageExceptionHandler {
         return new ModelAndView("error-page", Map.of("code", status.value()), status);
     }
 
+    /** Невдалий текст відгуку: повертає на сторінку книги й показує там причину. */
+    @ExceptionHandler(InvalidCommentTextException.class)
+    public String invalidText(InvalidCommentTextException e, HttpServletRequest request) {
+        long bookId = Long.parseLong(request.getParameter("bookId"));
+        log.warn("Comment rejected: {}", e.getMessage());
+        RequestContextUtils.getOutputFlashMap(request).put("commentError", e.getMessage());
+        return "redirect:/books/" + bookId;
+    }
+
     private static HttpStatus statusOf(Exception e) {
         if (e instanceof ErrorResponse response) {
             return HttpStatus.valueOf(response.getStatusCode().value());
@@ -44,9 +54,6 @@ public class PageExceptionHandler {
         }
         if (e instanceof AccessDeniedException) {
             return HttpStatus.FORBIDDEN;
-        }
-        if (e instanceof CommentTooOldException) {
-            return HttpStatus.CONFLICT;
         }
         if (e instanceof ValidationException || e instanceof MethodArgumentTypeMismatchException) {
             return HttpStatus.BAD_REQUEST;
