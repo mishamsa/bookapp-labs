@@ -34,7 +34,7 @@ class ApplicationContextTest {
     @Test
     void wiresBeansFromAllModules() {
         assertNotNull(comments);
-        assertEquals("sumdu.edu.ua.persistence", repository.getClass().getPackageName());
+        assertTrue(repository.getClass().getPackageName().startsWith("sumdu.edu.ua.persistence"));
         assertEquals(7, catalog.search("", PageRequest.of(0, 1, "id")).total());
     }
 

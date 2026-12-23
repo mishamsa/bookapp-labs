@@ -50,7 +50,7 @@ class ApiControllersTest {
 
     @Test
     void addsComment() throws Exception {
-        mvc.perform(json(post("/api/comments"), "{\"bookId\":2,\"author\":\"Олена\",\"text\":\"Гарна книга\"}"))
+        mvc.perform(json(post("/api/comments"), "{\"bookId\":2,\"userId\":2,\"text\":\"Гарна книга\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber());
     }

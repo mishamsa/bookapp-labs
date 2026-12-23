@@ -13,7 +13,7 @@
 <p th:if="${comments.isEmpty()}" th:text="#{comments.empty}">Відгуків ще немає</p>
 <ul class="comments" th:unless="${comments.isEmpty()}">
   <li th:each="comment : ${comments}">
-    <strong th:text="${comment.author}">Олена</strong>
+    <a th:href="@{/users/{id}/comments(id=${comment.userId})}" th:text="${comment.author}">olena</a>
     <time th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026 12:00</time>
     <p th:text="${comment.text}">Текст</p>
     <form th:action="@{/comments/delete}" method="post">
@@ -26,7 +26,11 @@
 <h2 th:text="#{comments.new}">Новий відгук</h2>
 <form th:action="@{/comments}" method="post">
   <input type="hidden" name="bookId" th:value="${book.id}">
-  <label><span th:text="#{comments.author}">Автор</span> <input name="author" maxlength="64" required></label>
+  <label><span th:text="#{comments.author}">Автор</span>
+    <select name="userId">
+      <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.username}">olena</option>
+    </select>
+  </label>
   <label><span th:text="#{comments.text}">Текст</span> <textarea name="text" rows="3" maxlength="1000" required></textarea></label>
   <button th:text="#{comments.add}">Додати відгук</button>
 </form>

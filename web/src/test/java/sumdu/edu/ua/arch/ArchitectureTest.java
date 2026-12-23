@@ -21,9 +21,9 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAPackage("..persistence..");
 
     @ArchTest
-    static final ArchRule core_does_not_depend_on_servlet_or_jdbc = noClasses()
+    static final ArchRule core_does_not_depend_on_servlet_jpa_or_jdbc = noClasses()
             .that().resideInAPackage("..core..")
-            .should().dependOnClassesThat().resideInAnyPackage("jakarta.servlet..", "java.sql..", "javax.sql..");
+            .should().dependOnClassesThat().resideInAnyPackage("jakarta.servlet..", "jakarta.persistence..", "java.sql..", "javax.sql..");
 
     @ArchTest
     static final ArchRule core_does_not_depend_on_other_modules = noClasses()
@@ -40,6 +40,10 @@ class ArchitectureTest {
             .that().implement(CatalogRepositoryPort.class)
             .or().implement(CommentRepositoryPort.class)
             .should().resideInAPackage("..persistence..");
+
+    @ArchTest
+    static final ArchRule nobody_uses_jdbc_directly = noClasses()
+            .should().dependOnClassesThat().resideInAnyPackage("java.sql..", "javax.sql..", "org.springframework.jdbc..");
 
     @ArchTest
     static final ArchRule core_constructors_are_public = constructors()

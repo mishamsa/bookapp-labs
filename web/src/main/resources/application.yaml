@@ -2,7 +2,7 @@ spring:
   application:
     name: bookapp
   datasource:
-    url: jdbc:h2:file:./data/books;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./data/library;AUTO_SERVER=TRUE
     username: sa
     password: ""
   messages:
@@ -25,10 +25,21 @@ spring:
       mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
       mail.smtp.connectiontimeout: 5000
       mail.smtp.timeout: 5000
-  sql:
-    init:
-      mode: always
-      encoding: UTF-8
+  jpa:
+    hibernate:
+      # Схему створює лише Flyway, Hibernate її не змінює
+      ddl-auto: none
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    # demo містить тестових користувачів і відгуки
+    locations: classpath:db/migration,classpath:db/demo
+  h2:
+    console:
+      enabled: true
 
 server:
   port: 8080

@@ -1,13 +1,13 @@
 # BookApp: каталог книг
 
-Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 7: HTML-листи на FreeMarker.
+Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 8: JPA/Hibernate, Flyway, коментарі користувача.
 
 ## Модулі
 
 | Модуль | Пакування | Роль |
 |---|---|---|
 | `core` | jar | Моделі, порти, сервіси та бізнес-правила |
-| `persistence` | jar | Реалізація портів через JDBC і H2 |
+| `persistence` | jar | Сутності JPA, репозиторії Spring Data, міграції Flyway |
 | `web` | jar | Запуск Spring Boot, конфігурація MVC, контролери, обробка помилок |
 
 `web` і `persistence` залежать від `core`. Код `web` не звертається до `persistence`: реалізацію портів підставляє контейнер Spring.
@@ -21,7 +21,11 @@ mvn install
 java -jar web/target/web-1.0.0.jar
 ```
 
-Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
+Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/library;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
+
+## Дані
+
+Схему створюють міграції Flyway з `db/migration`. Каталог `db/demo` додає тестових користувачів (`admin / admin123`, `olena / olena123`, `ivan / ivan1234`) і відгуки, він призначений лише для локального запуску.
 
 ## Листи
 
@@ -45,6 +49,8 @@ App Password створюється в Google Account > Security > App Passwords
 | GET | `/books?q=&page=0&size=5&sort=title,desc` | Список книг |
 | GET | `/books/{id}` | Сторінка книги з відгуками |
 | GET, POST | `/books/add` | Форма додавання книги |
+| GET | `/users/{id}/comments` | Коментарі користувача |
+| GET | `/h2-console` | Консоль H2 |
 | POST | `/comments`, `/comments/delete` | Додати або видалити відгук |
 
 REST API:

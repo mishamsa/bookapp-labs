@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{user.comments(${username})})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{user.comments(${username})}">Коментарі користувача: olena</h1>
+<p th:if="${comments.isEmpty()}" th:text="#{comments.empty}">Відгуків ще немає</p>
+<ul class="comments" th:unless="${comments.isEmpty()}">
+  <li th:each="comment : ${comments}">
+    <time th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026 12:00</time>
+    <p th:text="${comment.text}">Текст</p>
+    <span th:text="#{user.book}">Книга:</span>
+    <a th:href="@{/books/{id}(id=${comment.bookId})}" th:text="${comment.bookTitle}">Кобзар</a>
+  </li>
+</ul>
+</body>
+</html>

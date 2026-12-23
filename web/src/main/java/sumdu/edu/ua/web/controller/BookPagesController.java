@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import sumdu.edu.ua.core.domain.PageRequest;
 import sumdu.edu.ua.core.service.CatalogService;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.core.service.UserService;
 
 /** Сторінки каталогу. Методи повертають імена шаблонів Thymeleaf. */
 @Controller
@@ -20,10 +21,12 @@ public class BookPagesController {
 
     private final CatalogService catalog;
     private final CommentService comments;
+    private final UserService users;
 
-    public BookPagesController(CatalogService catalog, CommentService comments) {
+    public BookPagesController(CatalogService catalog, CommentService comments, UserService users) {
         this.catalog = catalog;
         this.comments = comments;
+        this.users = users;
     }
 
     @GetMapping("/books")
@@ -42,6 +45,7 @@ public class BookPagesController {
     public String details(@PathVariable long id, Model model) {
         model.addAttribute("book", catalog.get(id));
         model.addAttribute("comments", comments.findByBook(id));
+        model.addAttribute("users", users.findAll());
         return "book";
     }
 

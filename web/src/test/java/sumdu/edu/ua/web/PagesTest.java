@@ -63,10 +63,18 @@ class PagesTest {
 
     @Test
     void escapesUserText() throws Exception {
-        mvc.perform(post("/comments").param("bookId", "2").param("author", "A").param("text", "<script>x</script>"))
+        mvc.perform(post("/comments").param("bookId", "2").param("userId", "2").param("text", "<script>x</script>"))
                 .andExpect(redirectedUrl("/books/2"));
         mvc.perform(get("/books/2"))
                 .andExpect(content().string(not(containsString("<script>"))));
+    }
+
+    @Test
+    void showsCommentsOfOneUser() throws Exception {
+        mvc.perform(get("/users/2/comments").locale(UKRAINIAN))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Коментарі користувача: olena")));
+        mvc.perform(get("/users/999/comments")).andExpect(status().isNotFound());
     }
 
     @Test

@@ -28,7 +28,7 @@ public class CommentsApiController {
     @PostMapping("/api/comments")
     @ResponseStatus(HttpStatus.CREATED)
     public Comment add(@RequestBody CommentRequest request) {
-        Comment saved = comments.add(request.bookId(), request.author(), request.text());
+        Comment saved = comments.add(request.bookId(), request.userId(), request.text());
         log.info("Comment added: id={}, bookId={}, length={}",
                 saved.getId(), saved.getBookId(), saved.getText().length());
         return saved;

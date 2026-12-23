@@ -21,8 +21,8 @@ public class CommentsController {
     }
 
     @PostMapping("/comments")
-    public String add(@RequestParam long bookId, @RequestParam String author, @RequestParam String text) {
-        Comment saved = comments.add(bookId, author, text);
+    public String add(@RequestParam long bookId, @RequestParam long userId, @RequestParam String text) {
+        Comment saved = comments.add(bookId, userId, text);
         log.info("Comment added: id={}, bookId={}", saved.getId(), bookId);
         return "redirect:/books/" + bookId;
     }

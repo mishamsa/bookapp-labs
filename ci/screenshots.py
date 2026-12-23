@@ -37,4 +37,8 @@ if __name__ == "__main__":
         import scenario
         scenario.run(browser, BASE, OUT)
         terminal_shots(browser.new_page(viewport={"width": 1000, "height": 300}))
+        if hasattr(scenario, "logs"):
+            page = browser.new_page(viewport={"width": 1000, "height": 300})
+            for name, lines in scenario.logs(read("app.log")).items():
+                terminal(page, f"{name}.png", lines)
         browser.close()

@@ -5,13 +5,16 @@ import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
+import sumdu.edu.ua.core.domain.User;
 import sumdu.edu.ua.core.exception.CommentTooOldException;
 import sumdu.edu.ua.core.exception.NotFoundException;
 import sumdu.edu.ua.core.exception.ValidationException;
 import sumdu.edu.ua.core.port.CatalogRepositoryPort;
 import sumdu.edu.ua.core.port.CommentRepositoryPort;
+import sumdu.edu.ua.core.port.UserRepositoryPort;
 import sumdu.edu.ua.core.service.CatalogService;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.core.service.UserService;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -31,35 +34,36 @@ class CommentServiceTest {
 
     private final InMemoryComments repo = new InMemoryComments();
     private final CommentService service = new CommentService(
-            repo, new CatalogService(new OneBook()), Clock.fixed(NOW, ZoneOffset.UTC));
+            repo, new CatalogService(new OneBook()), new UserService(new OneUser()), Clock.fixed(NOW, ZoneOffset.UTC));
 
     @Test
     void addsTrimmedComment() {
-        Comment saved = service.add(1, " Олена ", " Гарна книга ");
-        assertEquals("Олена", saved.getAuthor());
+        Comment saved = service.add(1, 7, " Гарна книга ");
+        assertEquals("olena", saved.getAuthor());
         assertEquals("Гарна книга", saved.getText());
         assertEquals(NOW, saved.getCreatedAt());
     }
 
     @Test
     void rejectsInvalidComment() {
-        assertThrows(ValidationException.class, () -> service.add(1, "", "text"));
-        assertThrows(ValidationException.class, () -> service.add(1, "a", null));
-        assertThrows(ValidationException.class, () -> service.add(1, "a", "x".repeat(1001)));
-        assertThrows(NotFoundException.class, () -> service.add(99, "a", "text"));
+        assertThrows(ValidationException.class, () -> service.add(1, 7, " "));
+        assertThrows(ValidationException.class, () -> service.add(1, 7, null));
+        assertThrows(ValidationException.class, () -> service.add(1, 7, "x".repeat(1001)));
+        assertThrows(NotFoundException.class, () -> service.add(99, 7, "text"));
+        assertThrows(NotFoundException.class, () -> service.add(1, 99, "text"));
         assertTrue(repo.items.isEmpty());
     }
 
     @Test
     void deletesCommentExactlyAt24Hours() {
-        repo.items.add(new Comment(5L, 1, "a", "t", NOW.minus(Duration.ofHours(24))));
+        repo.items.add(new Comment(5L, 1, "Кобзар", 7L, "olena", "t", NOW.minus(Duration.ofHours(24))));
         service.delete(1, 5);
         assertTrue(repo.items.isEmpty());
     }
 
     @Test
     void keepsCommentOlderThan24Hours() {
-        repo.items.add(new Comment(5L, 1, "a", "t", NOW.minus(Duration.ofHours(24)).minusSeconds(1)));
+        repo.items.add(new Comment(5L, 1, "Кобзар", 7L, "olena", "t", NOW.minus(Duration.ofHours(24)).minusSeconds(1)));
         assertThrows(CommentTooOldException.class, () -> service.delete(1, 5));
         assertEquals(1, repo.items.size());
     }
@@ -91,10 +95,24 @@ class CommentServiceTest {
         }
     }
 
+    private static class OneUser implements UserRepositoryPort {
+        public List<User> findAll() {
+            throw new UnsupportedOperationException();
+        }
+
+        public Optional<User> findById(long id) {
+            return id == 7 ? Optional.of(new User(7L, "olena", "hash", "USER")) : Optional.empty();
+        }
+    }
+
     private static class InMemoryComments implements CommentRepositoryPort {
         final List<Comment> items = new ArrayList<>();
 
         public List<Comment> findByBook(long bookId) {
+            return items;
+        }
+
+        public List<Comment> findByUser(long userId) {
             return items;
         }
 

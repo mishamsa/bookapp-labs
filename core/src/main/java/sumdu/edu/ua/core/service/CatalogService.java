@@ -1,6 +1,7 @@
 package sumdu.edu.ua.core.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
@@ -10,6 +11,7 @@ import sumdu.edu.ua.core.port.CatalogRepositoryPort;
 
 /** Робота з каталогом книг. */
 @Service
+@Transactional(readOnly = true)
 public class CatalogService {
 
     public static final int MAX_LENGTH = 255;
@@ -30,17 +32,20 @@ public class CatalogService {
                 .orElseThrow(() -> new NotFoundException("Book " + id + " not found"));
     }
 
+    @Transactional
     public Book addBook(Book book) {
         validate(book);
         return books.save(new Book(null, book.getTitle().trim(), book.getAuthor().trim(), book.getYear()));
     }
 
+    @Transactional
     public Book updateBook(long id, Book book) {
         validate(book);
         get(id); // 404, якщо книги немає
         return books.save(new Book(id, book.getTitle().trim(), book.getAuthor().trim(), book.getYear()));
     }
 
+    @Transactional
     public void deleteBook(long id) {
         get(id);
         books.delete(id);
