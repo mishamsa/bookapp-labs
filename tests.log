@@ -1,0 +1,361 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] BookApp                                                            [pom]
+[INFO] BookApp core                                                       [jar]
+[INFO] BookApp persistence                                                [jar]
+[INFO] BookApp web                                                        [jar]
+[INFO] 
+[INFO] ------------------------< sumdu.edu.ua:bookapp >------------------------
+[INFO] Building BookApp 1.0.0                                             [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ bookapp ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/bookapp/1.0.0/bookapp-1.0.0.pom
+[INFO] 
+[INFO] -------------------------< sumdu.edu.ua:core >--------------------------
+[INFO] Building BookApp core 1.0.0                                        [2/4]
+[INFO]   from core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/main/resources
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.core.CommentServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in sumdu.edu.ua.core.CommentServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ core ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ core ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/target/core-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.jar
+[INFO] 
+[INFO] ----------------------< sumdu.edu.ua:persistence >----------------------
+[INFO] Building BookApp persistence 1.0.0                                 [3/4]
+[INFO]   from persistence/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ persistence ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ persistence ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/persistence/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ persistence ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.persistence.JdbcRepositoriesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.389 s -- in sumdu.edu.ua.persistence.JdbcRepositoriesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ persistence ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ persistence ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/target/persistence-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.jar
+[INFO] 
+[INFO] --------------------------< sumdu.edu.ua:web >--------------------------
+[INFO] Building BookApp web 1.0.0                                         [4/4]
+[INFO]   from web/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ web ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 11 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ web ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/web/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ web ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.arch.ArchitectureTest
+19:04:33.280 INFO  PluginLoader - Detected Java version 21.0.13.1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.605 s -- in sumdu.edu.ua.arch.ArchitectureTest
+[INFO] Running sumdu.edu.ua.web.ApiControllersTest
+19:04:34.976 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.ApiControllersTest]: ApiControllersTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:04:35.056 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.ApiControllersTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:04:35.468 INFO  app ApiControllersTest - Starting ApiControllersTest using Java 21.0.13.1 with PID 3087 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:04:35.469 INFO  app ApiControllersTest - No active profile set, falling back to 1 default profile: "default"
+19:04:36.315 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:04:36.928 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:04:37.086 INFO  HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:controllers user=SA
+19:04:37.088 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:04:37.206 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:04:37.207 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:04:37.209 INFO  TestDispatcherServlet - Completed initialization in 1 ms
+19:04:37.240 INFO  app ApiControllersTest - Started ApiControllersTest in 2.07 seconds (process running for 4.755)
+19:04:37.243 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:04:37.243 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:04:37.243 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:04:37.243 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+19:04:37.244 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:04:37.248 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:04:38.191 INFO  app BooksApiController - Book added: id=8
+19:04:38.197 INFO  app BooksApiController - Book updated: id=8
+19:04:38.202 INFO  app BooksApiController - Book deleted: id=8
+19:04:38.206 WARN  app ApiExceptionHandler - GET /api/books/8 -> 404: Book 8 not found
+19:04:38.221 INFO  app CommentsApiController - Comment added: id=2, bookId=2, length=11
+19:04:38.229 WARN  app ApiExceptionHandler - GET /api/books/abc -> 400: Invalid value of id
+19:04:38.231 WARN  app ApiExceptionHandler - GET /api/books/999 -> 404: Book 999 not found
+19:04:38.234 WARN  app PageExceptionHandler - DELETE /api/books -> 405: Request method 'DELETE' is not supported
+19:04:38.507 WARN  app ApiExceptionHandler - DELETE /api/books/1/comments/1 -> 409: Comment is older than 24 hours and cannot be deleted
+19:04:38.510 WARN  app ApiExceptionHandler - POST /api/books -> 400: Malformed JSON
+19:04:38.512 WARN  app ApiExceptionHandler - POST /api/books -> 400: title is required
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.607 s -- in sumdu.edu.ua.web.ApiControllersTest
+[INFO] Running sumdu.edu.ua.web.ApplicationContextTest
+19:04:38.521 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.ApplicationContextTest]: ApplicationContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:04:38.522 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.ApplicationContextTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:04:38.562 INFO  app ApplicationContextTest - Starting ApplicationContextTest using Java 21.0.13.1 with PID 3087 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:04:38.562 INFO  app ApplicationContextTest - No active profile set, falling back to 1 default profile: "default"
+19:04:38.851 INFO  TomcatWebServer - Tomcat initialized with port 0 (http)
+19:04:38.861 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-auto-1"]
+19:04:38.864 INFO  StandardService - Starting service [Tomcat]
+19:04:38.864 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:04:38.899 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:04:38.900 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 335 ms
+19:04:38.951 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:04:39.055 INFO  HikariDataSource - HikariPool-2 - Starting...
+19:04:39.057 INFO  HikariPool - HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:context user=SA
+19:04:39.058 INFO  HikariDataSource - HikariPool-2 - Start completed.
+19:04:39.112 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-auto-1"]
+19:04:39.141 INFO  TomcatWebServer - Tomcat started on port 36635 (http) with context path '/'
+19:04:39.144 INFO  app ApplicationContextTest - Started ApplicationContextTest in 0.615 seconds (process running for 6.66)
+19:04:39.145 INFO  app StartupReport - BookApp started, port=36635, defaultPageSize=3
+19:04:39.146 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+19:04:39.146 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:04:39.147 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:04:39.270 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:04:39.270 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:04:39.271 INFO  DispatcherServlet - Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.770 s -- in sumdu.edu.ua.web.ApplicationContextTest
+[INFO] Running sumdu.edu.ua.web.PagesTest
+19:04:39.293 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.PagesTest]: PagesTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:04:39.302 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.PagesTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:04:39.340 INFO  app PagesTest - Starting PagesTest using Java 21.0.13.1 with PID 3087 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:04:39.341 INFO  app PagesTest - No active profile set, falling back to 1 default profile: "default"
+19:04:39.508 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:04:39.608 INFO  HikariDataSource - HikariPool-3 - Starting...
+19:04:39.612 INFO  HikariPool - HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:pages user=SA
+19:04:39.612 INFO  HikariDataSource - HikariPool-3 - Start completed.
+19:04:39.644 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:04:39.644 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:04:39.644 INFO  TestDispatcherServlet - Completed initialization in 0 ms
+19:04:39.652 INFO  app PagesTest - Started PagesTest in 0.342 seconds (process running for 7.168)
+19:04:39.652 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:04:39.653 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+19:04:39.653 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:04:39.654 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:04:39.768 WARN  app PageExceptionHandler - GET /books/999 -> 404: Book 999 not found
+19:04:39.774 WARN  PageNotFound - No mapping for GET /unknown
+19:04:39.775 WARN  app PageExceptionHandler - GET /unknown -> 404: No endpoint GET /unknown.
+19:04:39.779 WARN  app PageExceptionHandler - POST /comments/delete -> 409: Comment is older than 24 hours and cannot be deleted
+19:04:39.790 WARN  app BookFormController - Book rejected: title is required
+19:04:39.818 INFO  app CommentsController - Comment added: id=2, bookId=2
+19:04:39.843 INFO  app BookFormController - Book added: id=8
+19:04:39.844 INFO  app MailService - Email skipped: app.mail.to is not set
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.574 s -- in sumdu.edu.ua.web.PagesTest
+[INFO] Running sumdu.edu.ua.web.mail.NewBookEmailTest
+19:04:39.869 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.mail.NewBookEmailTest]: NewBookEmailTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:04:39.876 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.mail.NewBookEmailTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:04:39.896 INFO  app NewBookEmailTest - Starting NewBookEmailTest using Java 21.0.13.1 with PID 3087 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:04:39.896 INFO  app NewBookEmailTest - No active profile set, falling back to 1 default profile: "default"
+19:04:40.293 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:04:40.577 INFO  HikariDataSource - HikariPool-4 - Starting...
+19:04:40.581 INFO  HikariPool - HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:mail user=SA
+19:04:40.582 INFO  HikariDataSource - HikariPool-4 - Start completed.
+19:04:40.645 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:04:40.646 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:04:40.647 INFO  TestDispatcherServlet - Completed initialization in 1 ms
+19:04:40.664 INFO  app NewBookEmailTest - Started NewBookEmailTest in 0.785 seconds (process running for 8.179)
+19:04:40.665 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:04:40.665 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:04:40.665 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+19:04:40.666 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:04:40.668 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:04:40.715 INFO  app BookFormController - Book added: id=8
+19:04:40.846 ERROR app MailService - Email failed: bad credentials
+19:04:40.858 INFO  app BookFormController - Book added: id=9
+19:04:40.863 INFO  app MailService - Email sent: subject=Нова книга в каталозі
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.008 s -- in sumdu.edu.ua.web.mail.NewBookEmailTest
+[INFO] Running sumdu.edu.ua.web.mail.EmailTemplateProcessorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in sumdu.edu.ua.web.mail.EmailTemplateProcessorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ web ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ web ---
+[INFO] Replacing main artifact /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar.original
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ web ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for BookApp 1.0.0:
+[INFO] 
+[INFO] BookApp ............................................ SUCCESS [  0.131 s]
+[INFO] BookApp core ....................................... SUCCESS [  2.234 s]
+[INFO] BookApp persistence ................................ SUCCESS [  1.004 s]
+[INFO] BookApp web ........................................ SUCCESS [  8.963 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.642 s
+[INFO] Finished at: 2026-12-23T19:04:41Z
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,58 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:04:48.934 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 3367 (/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar started by runner in /home/runner/work/bookapp-labs/bookapp-labs)
+19:04:48.937 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+19:04:50.253 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+19:04:50.264 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+19:04:50.269 INFO  StandardService - Starting service [Tomcat]
+19:04:50.269 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:04:50.309 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:04:50.310 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1281 ms
+19:04:50.421 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:04:50.907 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:04:51.212 INFO  HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/books user=SA
+19:04:51.214 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:04:51.319 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+19:04:51.331 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+19:04:51.344 INFO  app AppInit - Started AppInit in 2.887 seconds (process running for 3.548)
+19:04:51.347 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+19:04:51.348 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+19:04:51.348 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:04:51.360 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:04:51.880 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:04:51.880 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:04:51.881 INFO  DispatcherServlet - Completed initialization in 1 ms
+19:04:54.091 WARN  PageNotFound - No mapping for GET /favicon.ico
+19:04:54.099 WARN  app PageExceptionHandler - GET /favicon.ico -> 404: No endpoint GET /favicon.ico.
+19:04:54.282 INFO  app BookFormController - Book added: id=8
+19:04:54.428 INFO  app MailService - Email sent: subject=Нова книга в каталозі
+19:04:59.164 INFO  app BookFormController - Book added: id=9
+19:04:59.177 INFO  app MailService - Email sent: subject=Нова книга в каталозі
+19:05:04.018 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+19:05:04.021 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.
+19:05:04.021 INFO  app StartupReport - Lifecycle: bean destroyed

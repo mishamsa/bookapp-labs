@@ -1,0 +1,2 @@
+$ GET /api/books?q=java
+HTTP 200 {"items":[{"id":7,"title":"Effective Java","author":"Joshua Bloch","year":2018}],"page":0,"size":5,"total":1}
