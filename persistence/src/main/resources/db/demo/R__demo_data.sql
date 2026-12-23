@@ -8,7 +8,7 @@ SELECT * FROM (VALUES
 ) AS seed (username, password, role)
 WHERE NOT EXISTS (SELECT 1 FROM users);
 
--- Другий відгук старший за 24 години, видалити його не можна
+-- Ці відгуки старші за 24 години, видалити їх не можна
 INSERT INTO comments (book_id, user_id, text, created_at)
 SELECT b.id, u.id, seed.text, CURRENT_TIMESTAMP - seed.age_days * INTERVAL '1' DAY
 FROM (VALUES
