@@ -1,0 +1,146 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] BookApp                                                            [pom]
+[INFO] BookApp core                                                       [jar]
+[INFO] BookApp persistence                                                [jar]
+[INFO] BookApp web                                                        [war]
+[INFO] 
+[INFO] ------------------------< sumdu.edu.ua:bookapp >------------------------
+[INFO] Building BookApp 1.0.0                                             [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ bookapp ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/bookapp/1.0.0/bookapp-1.0.0.pom
+[INFO] 
+[INFO] -------------------------< sumdu.edu.ua:core >--------------------------
+[INFO] Building BookApp core 1.0.0                                        [2/4]
+[INFO]   from core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.core.CommentServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in sumdu.edu.ua.core.CommentServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ core ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ core ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/target/core-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.jar
+[INFO] 
+[INFO] ----------------------< sumdu.edu.ua:persistence >----------------------
+[INFO] Building BookApp persistence 1.0.0                                 [3/4]
+[INFO]   from persistence/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ persistence ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ persistence ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/persistence/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ persistence ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.persistence.JdbcRepositoriesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in sumdu.edu.ua.persistence.JdbcRepositoriesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ persistence ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ persistence ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/target/persistence-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.jar
+[INFO] 
+[INFO] --------------------------< sumdu.edu.ua:web >--------------------------
+[INFO] Building BookApp web 1.0.0                                         [4/4]
+[INFO]   from web/pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ web ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ web ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/web/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ web ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.arch.ArchitectureTest
+18:50:35.090 INFO  PluginLoader - Detected Java version 21.0.13.1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.229 s -- in sumdu.edu.ua.arch.ArchitectureTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ web ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [web] in [/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0]
+[INFO] Processing war project
+[INFO] Copying webapp resources [/home/runner/work/bookapp-labs/bookapp-labs/web/src/main/webapp]
+[INFO] Building war: /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.war
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ web ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.war to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.war
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for BookApp 1.0.0:
+[INFO] 
+[INFO] BookApp ............................................ SUCCESS [  0.188 s]
+[INFO] BookApp core ....................................... SUCCESS [  1.614 s]
+[INFO] BookApp persistence ................................ SUCCESS [  0.750 s]
+[INFO] BookApp web ........................................ SUCCESS [  2.756 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.431 s
+[INFO] Finished at: 2026-12-23T18:50:36Z
+[INFO] ------------------------------------------------------------------------

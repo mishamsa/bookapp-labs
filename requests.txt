@@ -1,0 +1,16 @@
+$ GET /api/books?q=java
+HTTP 200 {"items":[{"id":7,"title":"Effective Java","author":"Joshua Bloch","year":2018}],"page":0,"size":5,"total":1}
+$ GET /api/books?page=1&size=5&sort=year,desc
+HTTP 200 {"items":[{"id":2,"title":"Захар Беркут","author":"Іван Франко","year":1883},{"id":1,"title":"Кобзар","author":"Тарас Шевченко","year":1840}],"page":1,"size":5,"total":7}
+$ POST /comments bookId=1 author=Олена
+HTTP 303 
+$ POST /comments/delete bookId=1 commentId=2 (новий відгук)
+HTTP 303 
+$ POST /comments/delete bookId=1 commentId=1 (старий відгук)
+HTTP 409 {"status":409,"error":"Conflict","message":"Comment is older than 24 hours and cannot be deleted","path":"/comments/delete"}
+$ GET /books?size=abc
+HTTP 400 {"status":400,"error":"Bad Request","message":"size must be an integer","path":"/books"}
+$ GET /books/999
+HTTP 404 {"status":404,"error":"Not Found","message":"Book 999 not found","path":"/books/999"}
+$ GET /books/1 (таблицю comments видалено)
+HTTP 500 {"status":500,"error":"Internal Server Error","message":"Unexpected server error","path":"/books/1"}
