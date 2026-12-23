@@ -1,0 +1,12 @@
+$ GET /api/books?q=java
+HTTP 200 {"items":[{"id":7,"title":"Effective Java","author":"Joshua Bloch","year":2018}],"page":0,"size":5,"total":1}
+$ GET /api/books
+HTTP 200 {"items":[{"id":1,"title":"Кобзар","author":"Тарас Шевченко","year":1840},{"id":2,"title":"Захар Беркут","author":"Іван Франко","year":1883},{"id":3,"title":"Тіні забутих предків","author":"Михайло Коцюбинський","year":1911},{"id":4,"title":"Місто","author":"Валер'ян Підмогильний","year":1928},{"id":5,"title":"Тигролови","author":"Іван Багряний","year":1944}],"page":0,"size":
+$ POST /comments
+HTTP 303 
+$ GET /api/books/1
+HTTP 200 {"comments":[{"id":2,"bookId":1,"author":"Олена","text":"Чудове видання!","createdAt":"2026-12-23T18:57:09.900840Z"},{"id":1,"bookId":1,"author":"Андрій","text":"Класика, яку варто перечитувати.","createdAt":"2026-12-21T18:57:08.807079Z"}],"book":{"id":1,"title":"Кобзар","author":"Тарас Шевченко","year":1840}}
+$ POST /comments/delete
+HTTP 409 {"status":409,"error":"Conflict","message":"Comment is older than 24 hours and cannot be deleted","path":"/comments/delete"}
+$ GET /api/books/999
+HTTP 404 {"status":404,"error":"Not Found","message":"Book 999 not found","path":"/api/books/999"}

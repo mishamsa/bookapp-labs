@@ -1,0 +1,44 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+18:57:06.797 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 2935 (/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar started by runner in /home/runner/work/bookapp-labs/bookapp-labs)
+18:57:06.800 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+18:57:08.014 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+18:57:08.026 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+18:57:08.031 INFO  StandardService - Starting service [Tomcat]
+18:57:08.031 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+18:57:08.067 INFO  [/] - Initializing Spring embedded WebApplicationContext
+18:57:08.068 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1211 ms
+18:57:08.280 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+18:57:08.327 INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+18:57:08.508 INFO  HikariDataSource - HikariPool-1 - Starting...
+18:57:08.776 INFO  HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/books user=SA
+18:57:08.778 INFO  HikariDataSource - HikariPool-1 - Start completed.
+18:57:08.862 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+18:57:08.875 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+18:57:08.892 INFO  app AppInit - Started AppInit in 2.546 seconds (process running for 3.22)
+18:57:08.895 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+18:57:08.895 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+18:57:09.765 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+18:57:09.765 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+18:57:09.766 INFO  DispatcherServlet - Completed initialization in 1 ms
+18:57:09.902 INFO  app CommentsServlet - Comment added: id=2, bookId=1, author=Олена, length=15
+18:57:09.946 WARN  app BaseServlet - POST /comments/delete -> 409: Comment is older than 24 hours and cannot be deleted
+18:57:09.960 WARN  app BaseServlet - GET /api/books/999 -> 404: Book 999 not found
+18:57:12.119 INFO  app StartupReport - Lifecycle: bean destroyed
+18:57:12.120 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+18:57:12.127 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.
