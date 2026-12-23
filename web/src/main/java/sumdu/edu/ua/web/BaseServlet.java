@@ -1,20 +1,20 @@
 package sumdu.edu.ua.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import sumdu.edu.ua.core.domain.PageRequest;
 import sumdu.edu.ua.core.exception.CommentTooOldException;
 import sumdu.edu.ua.core.exception.NotFoundException;
 import sumdu.edu.ua.core.exception.ValidationException;
 import sumdu.edu.ua.core.service.CatalogService;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.web.config.AppProperties;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -24,18 +24,16 @@ import java.util.Map;
 public abstract class BaseServlet extends HttpServlet {
 
     private static final Logger log = LoggerFactory.getLogger(BaseServlet.class);
-    private static final ObjectMapper MAPPER = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
+    // Ін'єкція через поля: об'єкт сервлета створює контейнер сервлетів, а залежності додає Spring
+    @Autowired
     protected CatalogService catalog;
+    @Autowired
     protected CommentService comments;
-
-    @Override
-    public void init() {
-        catalog = (CatalogService) getServletContext().getAttribute(CatalogService.class.getName());
-        comments = (CommentService) getServletContext().getAttribute(CommentService.class.getName());
-    }
+    @Autowired
+    private ObjectMapper mapper;
+    @Autowired
+    private AppProperties properties;
 
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -60,13 +58,13 @@ public abstract class BaseServlet extends HttpServlet {
         resp.setStatus(status);
         resp.setContentType("application/json");
         resp.setCharacterEncoding("UTF-8");
-        MAPPER.writeValue(resp.getWriter(), body);
+        mapper.writeValue(resp.getWriter(), body);
     }
 
-    protected static PageRequest pageRequest(HttpServletRequest req) {
+    protected PageRequest pageRequest(HttpServletRequest req) {
         return PageRequest.of(
                 intParam(req, "page", 0),
-                intParam(req, "size", 5),
+                intParam(req, "size", properties.defaultPageSize()),
                 param(req, "sort", "id"));
     }
 

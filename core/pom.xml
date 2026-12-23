@@ -10,4 +10,7 @@
   </parent>
   <artifactId>core</artifactId>
   <name>BookApp core</name>
+  <dependencies>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-context</artifactId></dependency>
+  </dependencies>
 </project>

@@ -2,6 +2,9 @@ package sumdu.edu.ua.persistence;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.domain.Page;
@@ -23,9 +26,12 @@ class JdbcRepositoriesTest {
 
     @BeforeEach
     void openFreshDatabase() {
-        var provider = new JdbcRepositoryProvider("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
-        books = provider.catalog();
-        comments = provider.comments();
+        var dataSource = new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1");
+        var scripts = new ResourceDatabasePopulator(new ClassPathResource("schema.sql"), new ClassPathResource("data.sql"));
+        scripts.setSqlScriptEncoding("UTF-8");
+        scripts.execute(dataSource);
+        books = new JdbcCatalogRepository(dataSource);
+        comments = new JdbcCommentRepository(dataSource);
     }
 
     @Test

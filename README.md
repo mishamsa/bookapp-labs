@@ -1,6 +1,6 @@
 # BookApp: каталог книг
 
-Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 2: трирівнева архітектура.
+Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 4: Spring Core і Spring Boot.
 
 ## Модулі
 
@@ -8,9 +8,9 @@
 |---|---|---|
 | `core` | jar | Моделі, порти, сервіси та бізнес-правила |
 | `persistence` | jar | Реалізація портів через JDBC і H2 |
-| `web` | war | Сервлети, HTML, JSON, обробка помилок |
+| `web` | jar | Запуск Spring Boot, конфігурація, сервлети, HTML, JSON, обробка помилок |
 
-`web` і `persistence` залежать від `core`. Код `web` не звертається до `persistence`: реалізацію знаходить `ServiceLoader`.
+`web` і `persistence` залежать від `core`. Код `web` не звертається до `persistence`: реалізацію портів підставляє контейнер Spring.
 
 ## Запуск
 
@@ -18,10 +18,10 @@
 
 ```bash
 mvn install
-mvn -pl web jetty:run
+java -jar web/target/web-1.0.0.jar
 ```
 
-Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній.
+Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
 
 ## Ендпоїнти
 

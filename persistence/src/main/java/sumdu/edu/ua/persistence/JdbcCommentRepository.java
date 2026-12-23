@@ -1,5 +1,6 @@
 package sumdu.edu.ua.persistence;
 
+import org.springframework.stereotype.Repository;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.port.CommentRepositoryPort;
 
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class JdbcCommentRepository implements CommentRepositoryPort {
 
     private static final String SELECT = "SELECT id, book_id, author, text, created_at FROM comments";

@@ -1,5 +1,6 @@
 package sumdu.edu.ua.persistence;
 
+import org.springframework.stereotype.Repository;
 import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class JdbcCatalogRepository implements CatalogRepositoryPort {
 
     private static final String WHERE = " WHERE LOWER(title) LIKE ? OR LOWER(author) LIKE ?";
