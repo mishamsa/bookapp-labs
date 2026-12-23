@@ -1,0 +1,148 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:15:47.467 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 2834 (/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar started by runner in /home/runner/work/bookapp-labs/bookapp-labs)
+19:15:47.469 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+19:15:47.980 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:15:48.019 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 34 ms. Found 3 JPA repository interfaces.
+19:15:48.706 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+19:15:48.712 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+19:15:48.714 INFO  StandardService - Starting service [Tomcat]
+19:15:48.715 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:15:48.734 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:15:48.735 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1223 ms
+19:15:48.949 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:15:49.171 INFO  HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/library user=SA
+19:15:49.173 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:15:49.206 INFO  FlywayExecutor - Database: jdbc:h2:file:./data/library (H2 2.2)
+19:15:49.215 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:15:49.235 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:15:49.237 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.014s)
+19:15:49.242 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:15:49.269 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:15:49.282 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:15:49.302 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:15:49.307 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:15:49.328 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:15:49.342 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.038s)
+19:15:49.419 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:15:49.460 INFO  Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+19:15:49.486 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:15:49.751 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:15:50.399 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:15:50.401 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:15:50.430 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:15:50.860 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+19:15:51.505 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:15:51.883 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+19:15:51.902 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+19:15:51.916 INFO  app AppInit - Started AppInit in 4.785 seconds (process running for 5.274)
+19:15:51.919 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+19:15:51.920 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:15:51.920 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:15:51.920 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:15:51.920 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:15:51.920 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:15:51.920 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:15:51.921 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:15:51.926 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:15:52.718 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:15:52.718 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:15:52.719 INFO  DispatcherServlet - Completed initialization in 1 ms
+19:15:52.991 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 2 ms
+19:15:53.000 INFO  app ServiceTimingAspect - CatalogService.get(..) took 7 ms
+19:15:53.001 INFO  app ServiceTimingAspect - UserService.get(..) took 1 ms
+19:15:53.018 INFO  app ServiceTimingAspect - CommentService.add(..) took 26 ms
+19:15:53.019 INFO  app CommentsApiController - Comment added: id=4, bookId=3, length=15
+19:15:53.108 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=3, commentId=4)
+19:15:53.132 INFO  app CommentServiceLoggingAspect - CommentService.delete(bookId=3, commentId=4) finished in 24 ms
+19:15:53.132 INFO  app ServiceTimingAspect - CommentService.delete(..) took 23 ms
+19:15:53.134 INFO  app CommentsApiController - Comment deleted: id=4, bookId=3
+19:15:53.206 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=0, commentId=1)
+19:15:53.206 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=0, commentId=1) failed in 0 ms: Ідентифікатори книги та коментаря мають бути додатними
+19:15:53.206 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:15:53.208 WARN  app GlobalApiExceptionHandler - Invalid delete request: Ідентифікатори книги та коментаря мають бути додатними
+19:15:53.286 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:15:53.286 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 0 ms: Не вказано час створення коментаря
+19:15:53.286 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:15:53.286 WARN  app GlobalApiExceptionHandler - Invalid delete request: Не вказано час створення коментаря
+19:15:53.358 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:15:53.358 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 0 ms: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:15:53.358 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:15:53.358 INFO  app GlobalApiExceptionHandler - Delete refused: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:15:53.429 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:15:53.432 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 3 ms: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:15:53.432 INFO  app ServiceTimingAspect - CommentService.delete(..) took 3 ms
+19:15:53.432 INFO  app GlobalApiExceptionHandler - Delete refused: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:15:53.505 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:15:53.506 WARN  app GlobalApiExceptionHandler - Book not found: Книгу з id 999 не знайдено
+19:15:53.578 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 1 ms
+19:15:53.578 INFO  app ServiceTimingAspect - CommentService.add(..) took 0 ms
+19:15:53.579 WARN  app ApiExceptionHandler - POST /api/comments -> 400: Коментар містить заборонене слово: спам
+19:16:05.106 INFO  app SecurityAuditListener - Login: user=admin
+19:16:05.146 INFO  app ServiceTimingAspect - CatalogService.search(..) took 26 ms
+19:16:05.193 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:16:05.200 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 6 ms
+19:16:05.201 WARN  PageNotFound - No mapping for GET /favicon.ico
+19:16:05.202 WARN  app PageExceptionHandler - GET /favicon.ico -> 404: No endpoint GET /favicon.ico.
+19:16:05.309 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 1 ms
+19:16:05.310 INFO  app ServiceTimingAspect - CommentService.add(..) took 0 ms
+19:16:05.310 WARN  app PageExceptionHandler - Comment rejected: Коментар містить заборонене слово: казино
+19:16:05.328 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:16:05.331 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 2 ms
+19:16:05.458 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:16:05.460 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 2 ms
+19:16:05.539 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 1 ms
+19:16:05.540 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:16:05.541 INFO  app ServiceTimingAspect - UserService.get(..) took 0 ms
+19:16:05.542 INFO  app ServiceTimingAspect - CommentService.add(..) took 2 ms
+19:16:05.543 INFO  app CommentsController - Comment added: id=5, bookId=2
+19:16:05.546 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:16:05.549 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 2 ms
+19:16:05.621 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=2, commentId=5)
+19:16:05.625 INFO  app CommentServiceLoggingAspect - CommentService.delete(bookId=2, commentId=5) finished in 4 ms
+19:16:05.625 INFO  app ServiceTimingAspect - CommentService.delete(..) took 4 ms
+19:16:05.626 INFO  app CommentsController - Comment deleted: id=5, bookId=2
+19:16:05.629 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:16:05.631 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 1 ms
+19:16:05.698 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:16:05.700 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 1 ms
+19:16:05.770 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:16:05.770 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 0 ms: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:16:05.770 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:16:05.771 INFO  app GlobalApiExceptionHandler - Delete refused: Коментар створено більше ніж 24 години тому і не може бути видалений
+19:16:06.294 INFO  app StartupReport - Lifecycle: bean destroyed
+19:16:06.295 INFO  LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+19:16:06.296 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+19:16:06.299 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.

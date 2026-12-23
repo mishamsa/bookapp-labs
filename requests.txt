@@ -1,0 +1,17 @@
+$ POST /api/comments
+HTTP 201 {"id":4,"bookId":3,"bookTitle":"Тіні забутих предків","userId":1,"author":"admin","text":"Свіжий коментар","createdAt":"2026-12-23T19:15:53.001985099Z"}
+$ DELETE /api/books/3/comments/4?createdAt=2026-12-23T19:15:52Z
+HTTP 204 
+$ DELETE /api/books/0/comments/1?createdAt=2026-12-23T19:15:52Z
+HTTP 400 {"error":"Ідентифікатори книги та коментаря мають бути додатними"}
+$ DELETE /api/books/1/comments/1
+HTTP 400 {"error":"Не вказано час створення коментаря"}
+$ DELETE /api/books/1/comments/1?createdAt=2024-01-01T00:00:00Z
+HTTP 400 {"error":"Коментар створено більше ніж 24 години тому і не може бути видалений"}
+# старий коментар із підробленим часом
+$ DELETE /api/books/1/comments/1?createdAt=2026-12-23T19:15:52Z
+HTTP 400 {"error":"Коментар створено більше ніж 24 години тому і не може бути видалений"}
+$ GET /api/books/999
+HTTP 404 {"error":"Книгу з id 999 не знайдено"}
+$ POST /api/comments
+HTTP 400 {"error":"Коментар містить заборонене слово: спам"}
