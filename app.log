@@ -1,0 +1,427 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:12:09.403 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 2696 (/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar started by runner in /home/runner/work/bookapp-labs/bookapp-labs)
+19:12:09.405 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+19:12:09.930 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:12:09.962 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 26 ms. Found 3 JPA repository interfaces.
+19:12:10.602 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+19:12:10.612 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+19:12:10.615 INFO  StandardService - Starting service [Tomcat]
+19:12:10.616 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:12:10.638 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:12:10.639 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1197 ms
+19:12:10.665 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:12:10.899 INFO  HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/library user=SA
+19:12:10.900 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:12:10.909 INFO  H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/library'
+19:12:11.121 INFO  FlywayExecutor - Database: jdbc:h2:file:./data/library (H2 2.2)
+19:12:11.131 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:12:11.151 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:12:11.154 INFO  DbValidate - Successfully validated 3 migrations (execution time 00:00.014s)
+19:12:11.159 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:12:11.183 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:12:11.188 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:12:11.206 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:12:11.212 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:12:11.229 INFO  DbMigrate - Successfully applied 3 migrations to schema "PUBLIC", now at version v2 (execution time 00:00.021s)
+19:12:11.306 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:12:11.347 INFO  Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+19:12:11.374 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:12:11.572 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:12:12.156 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:12:12.158 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:12:12.173 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:12:12.430 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+19:12:13.228 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+19:12:13.243 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+19:12:13.255 INFO  app AppInit - Started AppInit in 4.212 seconds (process running for 4.727)
+19:12:13.258 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+19:12:13.258 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:12:13.259 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:12:13.265 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:12:14.606 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:12:14.606 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:12:14.607 INFO  DispatcherServlet - Completed initialization in 1 ms
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        lower(be1_0.title) like ? escape '!' 
+        or lower(be1_0.author) like ? escape '!' 
+    order by
+        be1_0.pub_year desc,
+        be1_0.id 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        books
+        (author, title, pub_year, id) 
+    values
+        (?, ?, ?, default)
+19:12:14.807 INFO  app BooksApiController - Book added: id=8
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        ue1_0.id,
+        ue1_0.password,
+        ue1_0.role,
+        ue1_0.username 
+    from
+        users ue1_0 
+    where
+        ue1_0.id=?
+Hibernate: 
+    insert 
+    into
+        comments
+        (book_id, created_at, text, user_id, id) 
+    values
+        (?, ?, ?, ?, default)
+19:12:14.853 INFO  app CommentsApiController - Comment added: id=4, bookId=8, length=13
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        ce1_0.id,
+        ce1_0.book_id,
+        b2_0.id,
+        b2_0.author,
+        b2_0.title,
+        b2_0.pub_year,
+        ce1_0.created_at,
+        ce1_0.text,
+        ce1_0.user_id,
+        u1_0.id,
+        u1_0.password,
+        u1_0.role,
+        u1_0.username 
+    from
+        comments ce1_0 
+    join
+        books b2_0 
+            on b2_0.id=ce1_0.book_id 
+    join
+        users u1_0 
+            on u1_0.id=ce1_0.user_id 
+    where
+        ce1_0.book_id=? 
+    order by
+        ce1_0.created_at desc,
+        ce1_0.id desc
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        c1_0.book_id,
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.text,
+        c1_0.user_id 
+    from
+        comments c1_0 
+    where
+        c1_0.book_id=?
+Hibernate: 
+    delete 
+    from
+        comments 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        books 
+    where
+        id=?
+19:12:14.926 INFO  app BooksApiController - Book deleted: id=8
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+19:12:14.943 WARN  app ApiExceptionHandler - GET /api/books/8 -> 404: Book 8 not found
+Hibernate: 
+    select
+        ce1_0.id,
+        ce1_0.book_id,
+        b2_0.id,
+        b2_0.author,
+        b2_0.title,
+        b2_0.pub_year,
+        ce1_0.created_at,
+        ce1_0.text,
+        ce1_0.user_id,
+        u1_0.id,
+        u1_0.password,
+        u1_0.role,
+        u1_0.username 
+    from
+        comments ce1_0 
+    join
+        books b2_0 
+            on b2_0.id=ce1_0.book_id 
+    join
+        users u1_0 
+            on u1_0.id=ce1_0.user_id 
+    where
+        ce1_0.id=? 
+        and ce1_0.book_id=?
+19:12:14.964 WARN  app ApiExceptionHandler - DELETE /api/books/1/comments/1 -> 409: Comment is older than 24 hours and cannot be deleted
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        lower(be1_0.title) like ? escape '!' 
+        or lower(be1_0.author) like ? escape '!' 
+    order by
+        be1_0.id,
+        be1_0.id 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(be1_0.id) 
+    from
+        books be1_0 
+    where
+        lower(be1_0.title) like ? escape '!' 
+        or lower(be1_0.author) like ? escape '!'
+19:12:34.066 WARN  PageNotFound - No mapping for GET /favicon.ico
+19:12:34.068 WARN  app PageExceptionHandler - GET /favicon.ico -> 404: No endpoint GET /favicon.ico.
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        ce1_0.id,
+        ce1_0.book_id,
+        b2_0.id,
+        b2_0.author,
+        b2_0.title,
+        b2_0.pub_year,
+        ce1_0.created_at,
+        ce1_0.text,
+        ce1_0.user_id,
+        u1_0.id,
+        u1_0.password,
+        u1_0.role,
+        u1_0.username 
+    from
+        comments ce1_0 
+    join
+        books b2_0 
+            on b2_0.id=ce1_0.book_id 
+    join
+        users u1_0 
+            on u1_0.id=ce1_0.user_id 
+    where
+        ce1_0.book_id=? 
+    order by
+        ce1_0.created_at desc,
+        ce1_0.id desc
+Hibernate: 
+    select
+        ue1_0.id,
+        ue1_0.password,
+        ue1_0.role,
+        ue1_0.username 
+    from
+        users ue1_0 
+    order by
+        ue1_0.username
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        ue1_0.id,
+        ue1_0.password,
+        ue1_0.role,
+        ue1_0.username 
+    from
+        users ue1_0 
+    where
+        ue1_0.id=?
+Hibernate: 
+    insert 
+    into
+        comments
+        (book_id, created_at, text, user_id, id) 
+    values
+        (?, ?, ?, ?, default)
+19:12:34.456 INFO  app CommentsController - Comment added: id=5, bookId=1
+Hibernate: 
+    select
+        be1_0.id,
+        be1_0.author,
+        be1_0.title,
+        be1_0.pub_year 
+    from
+        books be1_0 
+    where
+        be1_0.id=?
+Hibernate: 
+    select
+        ce1_0.id,
+        ce1_0.book_id,
+        b2_0.id,
+        b2_0.author,
+        b2_0.title,
+        b2_0.pub_year,
+        ce1_0.created_at,
+        ce1_0.text,
+        ce1_0.user_id,
+        u1_0.id,
+        u1_0.password,
+        u1_0.role,
+        u1_0.username 
+    from
+        comments ce1_0 
+    join
+        books b2_0 
+            on b2_0.id=ce1_0.book_id 
+    join
+        users u1_0 
+            on u1_0.id=ce1_0.user_id 
+    where
+        ce1_0.book_id=? 
+    order by
+        ce1_0.created_at desc,
+        ce1_0.id desc
+Hibernate: 
+    select
+        ue1_0.id,
+        ue1_0.password,
+        ue1_0.role,
+        ue1_0.username 
+    from
+        users ue1_0 
+    order by
+        ue1_0.username
+Hibernate: 
+    select
+        ue1_0.id,
+        ue1_0.password,
+        ue1_0.role,
+        ue1_0.username 
+    from
+        users ue1_0 
+    where
+        ue1_0.id=?
+Hibernate: 
+    select
+        ce1_0.id,
+        ce1_0.book_id,
+        b1_0.id,
+        b1_0.author,
+        b1_0.title,
+        b1_0.pub_year,
+        ce1_0.created_at,
+        ce1_0.text,
+        ce1_0.user_id,
+        u2_0.id,
+        u2_0.password,
+        u2_0.role,
+        u2_0.username 
+    from
+        comments ce1_0 
+    join
+        books b1_0 
+            on b1_0.id=ce1_0.book_id 
+    join
+        users u2_0 
+            on u2_0.id=ce1_0.user_id 
+    where
+        ce1_0.user_id=? 
+    order by
+        ce1_0.created_at desc,
+        ce1_0.id desc
+19:12:39.263 INFO  app StartupReport - Lifecycle: bean destroyed
+19:12:39.264 INFO  LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+19:12:39.265 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+19:12:39.267 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.

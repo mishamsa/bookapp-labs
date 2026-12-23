@@ -1,0 +1,14 @@
+$ GET /api/books?q=java&sort=year,desc
+HTTP 200 {"items":[{"id":7,"title":"Effective Java","author":"Joshua Bloch","year":2018}],"page":0,"size":5,"total":1}
+$ POST /api/books
+HTTP 201 {"id":8,"title":"Лісова пісня","author":"Леся Українка","year":1911}
+$ POST /api/comments
+HTTP 201 {"id":4,"bookId":8,"bookTitle":"Лісова пісня","userId":3,"author":"ivan","text":"Чудова драма!","createdAt":"2026-12-23T19:12:14.846702406Z"}
+$ GET /api/books/8
+HTTP 200 {"book":{"id":8,"title":"Лісова пісня","author":"Леся Українка","year":1911},"comments":[{"id":4,"bookId":8,"bookTitle":"Лісова пісня","userId":3,"author":"ivan","text":"Чудова драма!","createdAt":"2026-12-23T19:12:14.846702Z"}]}
+$ DELETE /api/books/8
+HTTP 204 
+$ GET /api/books/8
+HTTP 404 {"status":404,"error":"Not Found","message":"Book 8 not found","path":"/api/books/8"}
+$ DELETE /api/books/1/comments/1
+HTTP 409 {"status":409,"error":"Conflict","message":"Comment is older than 24 hours and cannot be deleted","path":"/api/books/1/comments/1"}
