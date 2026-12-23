@@ -4,7 +4,7 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import jakarta.servlet.http.HttpServlet;
+import org.springframework.web.bind.annotation.RestController;
 import sumdu.edu.ua.core.port.CatalogRepositoryPort;
 import sumdu.edu.ua.core.port.CommentRepositoryPort;
 
@@ -31,8 +31,8 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAnyPackage("..web..", "..persistence..");
 
     @ArchTest
-    static final ArchRule servlets_live_only_in_web = classes()
-            .that().areAssignableTo(HttpServlet.class)
+    static final ArchRule controllers_live_only_in_web = classes()
+            .that().areAnnotatedWith(RestController.class)
             .should().resideInAPackage("..web..");
 
     @ArchTest

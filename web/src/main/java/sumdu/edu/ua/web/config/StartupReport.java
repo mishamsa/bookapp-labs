@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.web.servlet.DispatcherServletRegistrationBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
@@ -36,6 +37,8 @@ public class StartupReport implements CommandLineRunner {
     public void run(String... args) {
         log.info("{} started, port={}, defaultPageSize={}", properties.title(),
                 environment.getProperty("local.server.port"), properties.defaultPageSize());
+        var dispatcher = context.getBean(DispatcherServletRegistrationBean.class);
+        log.info("DispatcherServlet is registered as '{}', path={}", dispatcher.getServletName(), dispatcher.getPath());
         for (String name : context.getBeanDefinitionNames()) {
             Class<?> type = AopUtils.getTargetClass(context.getBean(name));
             if (type.getName().startsWith("sumdu.edu.ua")) {

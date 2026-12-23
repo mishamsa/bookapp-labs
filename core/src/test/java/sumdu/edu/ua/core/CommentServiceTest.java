@@ -81,6 +81,14 @@ class CommentServiceTest {
         public Optional<Book> findById(long id) {
             return id == 1 ? Optional.of(new Book(1L, "Кобзар", "Шевченко", 1840)) : Optional.empty();
         }
+
+        public Book save(Book book) {
+            throw new UnsupportedOperationException();
+        }
+
+        public void delete(long id) {
+            throw new UnsupportedOperationException();
+        }
     }
 
     private static class InMemoryComments implements CommentRepositoryPort {

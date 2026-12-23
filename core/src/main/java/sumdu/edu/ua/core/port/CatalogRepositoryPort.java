@@ -13,4 +13,9 @@ public interface CatalogRepositoryPort {
     Page<Book> search(String query, PageRequest request);
 
     Optional<Book> findById(long id);
+
+    /** Зберігає книгу: без id додає нову, з id оновлює наявну. */
+    Book save(Book book);
+
+    void delete(long id);
 }

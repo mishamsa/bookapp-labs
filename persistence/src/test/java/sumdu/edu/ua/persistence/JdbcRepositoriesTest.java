@@ -54,6 +54,15 @@ class JdbcRepositoriesTest {
     }
 
     @Test
+    void savesUpdatesAndDeletesBook() {
+        Book book = books.save(new Book(null, "Нова", "Автор", 2020));
+        books.save(new Book(book.getId(), "Оновлена", "Автор", 2021));
+        assertEquals("Оновлена", books.findById(book.getId()).orElseThrow().getTitle());
+        books.delete(book.getId());
+        assertTrue(books.findById(book.getId()).isEmpty());
+    }
+
+    @Test
     void addsFindsAndDeletesComment() {
         Comment saved = comments.add(new Comment(null, 2, "Олена", "Гарна книга", Instant.now()));
         assertEquals(1, comments.findByBook(2).size());

@@ -81,6 +81,55 @@ public class JdbcCatalogRepository implements CatalogRepositoryPort {
         }
     }
 
+    @Override
+    public Book save(Book book) {
+        return book.getId() == null ? insert(book) : update(book);
+    }
+
+    @Override
+    public void delete(long id) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement("DELETE FROM books WHERE id = ?")) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RepositoryException("Cannot delete book " + id, e);
+        }
+    }
+
+    private Book insert(Book book) {
+        String sql = "INSERT INTO books (title, author, pub_year) VALUES (?, ?, ?)";
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql, new String[]{"id"})) {
+            fill(ps, book);
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                keys.next();
+                return new Book(keys.getLong(1), book.getTitle(), book.getAuthor(), book.getYear());
+            }
+        } catch (SQLException e) {
+            throw new RepositoryException("Cannot save book", e);
+        }
+    }
+
+    private Book update(Book book) {
+        String sql = "UPDATE books SET title = ?, author = ?, pub_year = ? WHERE id = ?";
+        try (Connection c = dataSource.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            fill(ps, book);
+            ps.setLong(4, book.getId());
+            ps.executeUpdate();
+            return book;
+        } catch (SQLException e) {
+            throw new RepositoryException("Cannot update book " + book.getId(), e);
+        }
+    }
+
+    private static void fill(PreparedStatement ps, Book book) throws SQLException {
+        ps.setString(1, book.getTitle());
+        ps.setString(2, book.getAuthor());
+        ps.setInt(3, book.getYear());
+    }
+
     private static Book map(ResultSet rs) throws SQLException {
         return new Book(rs.getLong("id"), rs.getString("title"), rs.getString("author"), rs.getInt("pub_year"));
     }
