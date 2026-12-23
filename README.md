@@ -1,6 +1,6 @@
 # BookApp: каталог книг
 
-Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 6: шаблони Thymeleaf, форми та локалізація.
+Навчальний проєкт з дисципліни «Сучасні фреймворки програмування». Лабораторна 7: HTML-листи на FreeMarker.
 
 ## Модулі
 
@@ -22,6 +22,19 @@ java -jar web/target/web-1.0.0.jar
 ```
 
 Каталог: http://localhost:8080/books. База: `jdbc:h2:file:./data/books;AUTO_SERVER=TRUE`, користувач `sa`, пароль порожній. Параметри задано в `web/src/main/resources/application.yaml`.
+
+## Листи
+
+Після додавання книги через форму застосунок надсилає HTML-лист. Параметри задаються змінними середовища:
+
+```bash
+export MAIL_USERNAME=ваш_логін@gmail.com
+export MAIL_PASSWORD=16_символів_App_Password
+export MAIL_TO=отримувач@gmail.com
+java -jar web/target/web-1.0.0.jar
+```
+
+App Password створюється в Google Account > Security > App Passwords за увімкненої двофакторної автентифікації. Для перевірки без Gmail підійде Mailpit: `docker run -p 1025:1025 -p 8025:8025 axllent/mailpit`, далі `MAIL_HOST=localhost MAIL_PORT=1025 MAIL_AUTH=false MAIL_STARTTLS=false`.
 
 ## Ендпоїнти
 

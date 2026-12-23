@@ -10,6 +10,21 @@ spring:
     encoding: UTF-8
     # Для мов без перекладу використовується messages.properties (українська)
     fallback-to-system-locale: false
+  freemarker:
+    # Сторінки формує Thymeleaf, FreeMarker потрібен лише для листів
+    enabled: false
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    # App Password Google. Задавайте змінною середовища, не записуйте сюди
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: ${MAIL_AUTH:true}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
   sql:
     init:
       mode: always
@@ -21,3 +36,8 @@ server:
 app:
   title: BookApp
   default-page-size: 5
+  mail:
+    # Без адреси отримувача листи не надсилаються
+    to: ${MAIL_TO:}
+    from: ${MAIL_FROM:${MAIL_USERNAME:bookapp@example.com}}
+    logo-url: https://raw.githubusercontent.com/mishamsa/bookapp-labs/lab7-freemarker/web/src/main/resources/static/img/logo.png

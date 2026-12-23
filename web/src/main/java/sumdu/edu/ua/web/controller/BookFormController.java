@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.exception.ValidationException;
 import sumdu.edu.ua.core.service.CatalogService;
+import sumdu.edu.ua.web.mail.MailService;
 
 import java.time.Year;
 
@@ -23,9 +24,11 @@ public class BookFormController {
     private static final Logger log = LoggerFactory.getLogger(BookFormController.class);
 
     private final CatalogService catalog;
+    private final MailService mailService;
 
-    public BookFormController(CatalogService catalog) {
+    public BookFormController(CatalogService catalog, MailService mailService) {
         this.catalog = catalog;
+        this.mailService = mailService;
     }
 
     /** Форма може заповнити лише ці поля, id із запиту ігнорується. */
@@ -48,6 +51,7 @@ public class BookFormController {
         try {
             Book saved = catalog.addBook(book);
             log.info("Book added: id={}", saved.getId());
+            mailService.sendNewBookEmail(saved);
         } catch (ValidationException e) {
             log.warn("Book rejected: {}", e.getMessage());
             result.reject("form.invalid");
