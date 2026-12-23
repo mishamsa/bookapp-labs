@@ -1,0 +1,11 @@
+# гість
+$ GET /api/books
+HTTP 401 {"timestamp":"2026-12-23T19:12:23.267+00:00","status":401,"error":"Unauthorized","path":"/api/books"}
+# роль USER
+$ GET /api/books
+HTTP 403 {"timestamp":"2026-12-23T19:12:23.501+00:00","status":403,"error":"Forbidden","path":"/api/books"}
+# роль ADMIN
+$ GET /api/books?q=java
+HTTP 200 {"items":[{"id":7,"title":"Effective Java","author":"Joshua Bloch","year":2018}],"page":0,"size":5,"total":1}
+$ POST /api/books
+HTTP 201 {"id":8,"title":"Лісова пісня","author":"Леся Українка","year":1911}
