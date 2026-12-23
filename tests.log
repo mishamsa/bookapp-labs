@@ -1,0 +1,798 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] BookApp                                                            [pom]
+[INFO] BookApp core                                                       [jar]
+[INFO] BookApp persistence                                                [jar]
+[INFO] BookApp web                                                        [jar]
+[INFO] 
+[INFO] ------------------------< sumdu.edu.ua:bookapp >------------------------
+[INFO] Building BookApp 1.0.0                                             [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ bookapp ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/bookapp/1.0.0/bookapp-1.0.0.pom
+[INFO] 
+[INFO] -------------------------< sumdu.edu.ua:core >--------------------------
+[INFO] Building BookApp core 1.0.0                                        [2/4]
+[INFO]   from core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/main/resources
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.core.CommentServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.133 s -- in sumdu.edu.ua.core.CommentServiceTest
+[INFO] Running sumdu.edu.ua.core.PageRequestTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in sumdu.edu.ua.core.PageRequestTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ core ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ core ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/core/target/core-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/core/1.0.0/core-1.0.0.jar
+[INFO] 
+[INFO] ----------------------< sumdu.edu.ua:persistence >----------------------
+[INFO] Building BookApp persistence 1.0.0                                 [3/4]
+[INFO]   from persistence/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ persistence ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ persistence ---
+[INFO] skip non existing resourceDirectory /home/runner/work/bookapp-labs/bookapp-labs/persistence/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ persistence ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ persistence ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.persistence.RepositoryAdaptersTest
+19:21:08.942 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [sumdu.edu.ua.persistence.RepositoryAdaptersTest]: RepositoryAdaptersTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:09.053 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration sumdu.edu.ua.persistence.PersistenceTestApplication for test class sumdu.edu.ua.persistence.RepositoryAdaptersTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-23T19:21:09.382Z  INFO 3119 --- [           main] s.e.u.p.RepositoryAdaptersTest           : Starting RepositoryAdaptersTest using Java 21.0.13.1 with PID 3119 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/persistence)
+2026-12-23T19:21:09.384Z  INFO 3119 --- [           main] s.e.u.p.RepositoryAdaptersTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-23T19:21:09.668Z  INFO 3119 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-23T19:21:09.725Z  INFO 3119 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 3 JPA repository interfaces.
+2026-12-23T19:21:09.785Z  INFO 3119 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-23T19:21:10.099Z  INFO 3119 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:fafee5a5-4098-498f-aaa9-01c5969dfea3;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-23T19:21:10.514Z  INFO 3119 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:fafee5a5-4098-498f-aaa9-01c5969dfea3 (H2 2.2)
+2026-12-23T19:21:10.527Z  WARN 3119 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-23T19:21:10.553Z  INFO 3119 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-23T19:21:10.555Z  INFO 3119 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.019s)
+2026-12-23T19:21:10.562Z  INFO 3119 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-23T19:21:10.593Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-23T19:21:10.600Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - init"
+2026-12-23T19:21:10.627Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - seed books"
+2026-12-23T19:21:10.635Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - user accounts"
+2026-12-23T19:21:10.666Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" with repeatable migration "demo data"
+2026-12-23T19:21:10.687Z  INFO 3119 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.051s)
+2026-12-23T19:21:10.768Z  INFO 3119 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-23T19:21:10.836Z  INFO 3119 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-23T19:21:10.873Z  INFO 3119 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-23T19:21:11.100Z  INFO 3119 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-23T19:21:11.835Z  INFO 3119 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-23T19:21:11.851Z  INFO 3119 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-23T19:21:12.054Z  INFO 3119 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-23T19:21:12.624Z  INFO 3119 --- [           main] s.e.u.p.RepositoryAdaptersTest           : Started RepositoryAdaptersTest in 3.521 seconds (process running for 4.31)
+Hibernate: select be1_0.id,be1_0.author,be1_0.title,be1_0.pub_year from books be1_0 where lower(be1_0.title) like ? escape '!' or lower(be1_0.author) like ? escape '!' order by be1_0.pub_year desc,be1_0.id offset ? rows fetch first ? rows only
+Hibernate: select ue1_0.id,ue1_0.confirmation_code,ue1_0.email,ue1_0.enabled,ue1_0.password,ue1_0.role,ue1_0.username from users ue1_0 where ue1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.book_id,b1_0.id,b1_0.author,b1_0.title,b1_0.pub_year,ce1_0.created_at,ce1_0.text,ce1_0.user_id,u2_0.id,u2_0.confirmation_code,u2_0.email,u2_0.enabled,u2_0.password,u2_0.role,u2_0.username from comments ce1_0 join books b1_0 on b1_0.id=ce1_0.book_id join users u2_0 on u2_0.id=ce1_0.user_id where ce1_0.user_id=? order by ce1_0.created_at desc,ce1_0.id desc
+Hibernate: select be1_0.id,be1_0.author,be1_0.title,be1_0.pub_year from books be1_0 where lower(be1_0.title) like ? escape '!' or lower(be1_0.author) like ? escape '!' order by be1_0.pub_year,be1_0.id fetch first ? rows only
+Hibernate: select be1_0.id,be1_0.author,be1_0.title,be1_0.pub_year from books be1_0 where lower(be1_0.title) like ? escape '!' or lower(be1_0.author) like ? escape '!' order by be1_0.id,be1_0.id fetch first ? rows only
+Hibernate: insert into books (author,title,pub_year,id) values (?,?,?,default)
+Hibernate: insert into comments (book_id,created_at,text,user_id,id) values (?,?,?,?,default)
+Hibernate: select ue1_0.id,ue1_0.confirmation_code,ue1_0.email,ue1_0.enabled,ue1_0.password,ue1_0.role,ue1_0.username from users ue1_0 where ue1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.book_id,b2_0.id,b2_0.author,b2_0.title,b2_0.pub_year,ce1_0.created_at,ce1_0.text,ce1_0.user_id,u1_0.id,u1_0.confirmation_code,u1_0.email,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from comments ce1_0 join books b2_0 on b2_0.id=ce1_0.book_id join users u1_0 on u1_0.id=ce1_0.user_id where ce1_0.book_id=? order by ce1_0.created_at desc,ce1_0.id desc
+Hibernate: select c1_0.book_id,c1_0.id,c1_0.created_at,c1_0.text,c1_0.user_id from comments c1_0 where c1_0.book_id=?
+Hibernate: delete from comments where id=?
+Hibernate: delete from books where id=?
+Hibernate: select be1_0.id,be1_0.author,be1_0.title,be1_0.pub_year from books be1_0 where be1_0.id=?
+Hibernate: select ce1_0.id,ce1_0.book_id,b2_0.id,b2_0.author,b2_0.title,b2_0.pub_year,ce1_0.created_at,ce1_0.text,ce1_0.user_id,u1_0.id,u1_0.confirmation_code,u1_0.email,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from comments ce1_0 join books b2_0 on b2_0.id=ce1_0.book_id join users u1_0 on u1_0.id=ce1_0.user_id where ce1_0.book_id=? order by ce1_0.created_at desc,ce1_0.id desc
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.577 s -- in sumdu.edu.ua.persistence.RepositoryAdaptersTest
+2026-12-23T19:21:13.386Z  INFO 3119 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ persistence ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ persistence ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/persistence/target/persistence-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/persistence/1.0.0/persistence-1.0.0.jar
+[INFO] 
+[INFO] --------------------------< sumdu.edu.ua:web >--------------------------
+[INFO] Building BookApp web 1.0.0                                         [4/4]
+[INFO]   from web/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ web ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 15 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ web ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ web ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ web ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.arch.ArchitectureTest
+19:21:14.442 INFO  PluginLoader - Detected Java version 21.0.13.1
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.908 s -- in sumdu.edu.ua.arch.ArchitectureTest
+[INFO] Running sumdu.edu.ua.web.ApiControllersTest
+19:21:16.483 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.ApiControllersTest]: ApiControllersTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:16.576 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.ApiControllersTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:17.016 INFO  app ApiControllersTest - Starting ApiControllersTest using Java 21.0.13.1 with PID 3210 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:17.017 INFO  app ApiControllersTest - No active profile set, falling back to 1 default profile: "default"
+19:21:17.722 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:17.776 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 48 ms. Found 3 JPA repository interfaces.
+19:21:18.874 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:21:18.997 INFO  HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:controllers user=SA
+19:21:18.998 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:21:19.039 INFO  FlywayExecutor - Database: jdbc:h2:mem:controllers (H2 2.2)
+19:21:19.053 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:19.079 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:19.082 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.020s)
+19:21:19.088 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:19.125 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:19.132 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:19.156 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:19.164 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:19.192 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:19.218 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.050s)
+19:21:19.317 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:19.351 INFO  Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+19:21:19.372 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:19.576 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:20.244 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:20.259 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:20.306 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:20.738 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+19:21:21.879 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:22.106 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:22.963 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:21:22.963 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:21:22.965 INFO  TestDispatcherServlet - Completed initialization in 2 ms
+19:21:23.046 INFO  app ApiControllersTest - Started ApiControllersTest in 6.351 seconds (process running for 9.423)
+19:21:23.437 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:21:23.438 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:23.438 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:23.438 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:23.440 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:23.441 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:23.442 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:23.467 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:23.986 WARN  HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/books' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+19:21:24.157 INFO  app ServiceTimingAspect - CatalogService.search(..) took 104 ms
+19:21:24.233 INFO  app ServiceTimingAspect - CatalogService.get(..) took 10 ms
+19:21:24.266 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 32 ms
+19:21:24.346 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 23 ms
+19:21:24.354 INFO  app BooksApiController - Book added: id=8
+19:21:24.365 INFO  app ServiceTimingAspect - CatalogService.updateBook(..) took 3 ms
+19:21:24.373 INFO  app BooksApiController - Book updated: id=8
+19:21:24.387 INFO  app ServiceTimingAspect - CatalogService.deleteBook(..) took 6 ms
+19:21:24.390 INFO  app BooksApiController - Book deleted: id=8
+19:21:24.396 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:24.398 WARN  app GlobalApiExceptionHandler - Book not found: Книгу з id 8 не знайдено
+19:21:24.422 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 3 ms
+19:21:24.425 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:24.427 INFO  app ServiceTimingAspect - UserService.get(..) took 1 ms
+19:21:24.430 INFO  app ServiceTimingAspect - CommentService.add(..) took 7 ms
+19:21:24.431 INFO  app CommentsApiController - Comment added: id=4, bookId=2, length=11
+19:21:24.447 WARN  app ApiExceptionHandler - GET /api/books/abc -> 400: Invalid value of id
+19:21:24.455 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:24.455 WARN  app GlobalApiExceptionHandler - Book not found: Книгу з id 999 не знайдено
+19:21:24.460 WARN  app PageExceptionHandler - DELETE /api/books -> 405: Request method 'DELETE' is not supported
+19:21:24.775 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:21:24.776 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:21:24.776 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 1 ms: Не вказано час створення коментаря
+19:21:24.777 WARN  app GlobalApiExceptionHandler - Invalid delete request: Не вказано час створення коментаря
+19:21:24.783 WARN  app ApiExceptionHandler - POST /api/books -> 400: Malformed JSON
+19:21:24.786 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 0 ms
+19:21:24.787 WARN  app ApiExceptionHandler - POST /api/books -> 400: title is required
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.393 s -- in sumdu.edu.ua.web.ApiControllersTest
+[INFO] Running sumdu.edu.ua.web.ApplicationContextTest
+19:21:24.801 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.ApplicationContextTest]: ApplicationContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:24.802 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.ApplicationContextTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:24.843 INFO  app ApplicationContextTest - Starting ApplicationContextTest using Java 21.0.13.1 with PID 3210 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:24.844 INFO  app ApplicationContextTest - No active profile set, falling back to 1 default profile: "default"
+19:21:24.984 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:24.988 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 3 ms. Found 3 JPA repository interfaces.
+19:21:25.341 INFO  TomcatWebServer - Tomcat initialized with port 0 (http)
+19:21:25.356 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-auto-1"]
+19:21:25.359 INFO  StandardService - Starting service [Tomcat]
+19:21:25.359 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:21:25.401 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:21:25.402 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 557 ms
+19:21:25.570 INFO  HikariDataSource - HikariPool-2 - Starting...
+19:21:25.573 INFO  HikariPool - HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:context user=SA
+19:21:25.573 INFO  HikariDataSource - HikariPool-2 - Start completed.
+19:21:25.576 INFO  FlywayExecutor - Database: jdbc:h2:mem:context (H2 2.2)
+19:21:25.579 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:25.582 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:25.582 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.002s)
+19:21:25.583 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:25.589 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:25.591 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:25.599 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:25.603 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:25.621 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:25.627 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.021s)
+19:21:25.654 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:25.656 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:25.663 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:25.729 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:25.731 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:25.748 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:26.153 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:26.218 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:26.606 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-auto-1"]
+19:21:26.622 INFO  TomcatWebServer - Tomcat started on port 41683 (http) with context path '/'
+19:21:26.628 INFO  app ApplicationContextTest - Started ApplicationContextTest in 1.823 seconds (process running for 13.006)
+19:21:26.630 INFO  app StartupReport - BookApp started, port=41683, defaultPageSize=3
+19:21:26.631 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:26.631 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:26.632 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:26.641 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:26.672 INFO  app ServiceTimingAspect - CatalogService.search(..) took 15 ms
+19:21:26.751 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:21:26.751 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:21:26.752 INFO  DispatcherServlet - Completed initialization in 1 ms
+19:21:26.934 INFO  app ServiceTimingAspect - CatalogService.search(..) took 4 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.150 s -- in sumdu.edu.ua.web.ApplicationContextTest
+[INFO] Running sumdu.edu.ua.web.PagesTest
+19:21:26.949 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.PagesTest]: PagesTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:26.957 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.PagesTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:26.986 INFO  app PagesTest - Starting PagesTest using Java 21.0.13.1 with PID 3210 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:26.986 INFO  app PagesTest - No active profile set, falling back to 1 default profile: "default"
+19:21:27.157 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:27.161 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 3 ms. Found 3 JPA repository interfaces.
+19:21:27.347 INFO  HikariDataSource - HikariPool-3 - Starting...
+19:21:27.349 INFO  HikariPool - HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:pages user=SA
+19:21:27.349 INFO  HikariDataSource - HikariPool-3 - Start completed.
+19:21:27.351 INFO  FlywayExecutor - Database: jdbc:h2:mem:pages (H2 2.2)
+19:21:27.352 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:27.355 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:27.355 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.002s)
+19:21:27.356 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:27.361 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:27.363 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:27.370 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:27.373 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:27.386 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:27.390 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.015s)
+19:21:27.412 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:27.414 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:27.421 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:27.480 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:27.482 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:27.497 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:27.882 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:27.949 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:28.340 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:21:28.340 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:21:28.341 INFO  TestDispatcherServlet - Completed initialization in 1 ms
+19:21:28.372 INFO  app PagesTest - Started PagesTest in 1.412 seconds (process running for 14.75)
+19:21:28.374 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:21:28.374 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:28.374 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:28.375 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:28.383 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:28.399 WARN  HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/books' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+19:21:28.421 INFO  app ServiceTimingAspect - CatalogService.search(..) took 10 ms
+19:21:28.502 INFO  app ServiceTimingAspect - CatalogService.search(..) took 3 ms
+19:21:28.522 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:21:28.523 WARN  app PageExceptionHandler - GET /books/999 -> 404: Книгу з id 999 не знайдено
+19:21:28.535 WARN  PageNotFound - No mapping for GET /unknown
+19:21:28.536 WARN  app PageExceptionHandler - GET /unknown -> 404: No endpoint GET /unknown.
+19:21:28.545 INFO  app CommentServiceLoggingAspect - Calling CommentService.delete(bookId=1, commentId=1)
+19:21:28.545 INFO  app ServiceTimingAspect - CommentService.delete(..) took 0 ms
+19:21:28.545 WARN  app CommentServiceLoggingAspect - CommentService.delete(bookId=1, commentId=1) failed in 0 ms: Не вказано час створення коментаря
+19:21:28.545 WARN  app GlobalApiExceptionHandler - Invalid delete request: Не вказано час створення коментаря
+19:21:28.557 INFO  app ServiceTimingAspect - UserService.get(..) took 1 ms
+19:21:28.563 INFO  app ServiceTimingAspect - CommentService.findByUser(..) took 5 ms
+19:21:28.581 INFO  app ServiceTimingAspect - UserService.get(..) took 1 ms
+19:21:28.581 WARN  app PageExceptionHandler - GET /users/999/comments -> 404: User 999 not found
+19:21:28.597 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 0 ms
+19:21:28.597 WARN  app BookFormController - Book rejected: title is required
+19:21:28.636 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 2 ms
+19:21:28.638 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:28.638 INFO  app ServiceTimingAspect - UserService.get(..) took 0 ms
+19:21:28.640 INFO  app ServiceTimingAspect - CommentService.add(..) took 3 ms
+19:21:28.641 INFO  app CommentsController - Comment added: id=4, bookId=2
+19:21:28.653 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:28.657 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 4 ms
+19:21:28.681 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 2 ms
+19:21:28.681 INFO  app ServiceTimingAspect - CommentService.add(..) took 0 ms
+19:21:28.682 WARN  app PageExceptionHandler - Comment rejected: Коментар містить заборонене слово: спам
+19:21:28.693 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 1 ms
+19:21:28.693 INFO  app BookFormController - Book added: id=8
+19:21:28.694 INFO  app MailService - Email skipped: app.mail.to is not set
+19:21:28.699 INFO  app ServiceTimingAspect - CatalogService.search(..) took 1 ms
+19:21:28.713 INFO  app ServiceTimingAspect - CatalogService.search(..) took 1 ms
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.771 s -- in sumdu.edu.ua.web.PagesTest
+[INFO] Running sumdu.edu.ua.web.SecurityTest
+19:21:28.725 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.SecurityTest]: SecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:28.730 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.SecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:28.752 INFO  app SecurityTest - Starting SecurityTest using Java 21.0.13.1 with PID 3210 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:28.753 INFO  app SecurityTest - No active profile set, falling back to 1 default profile: "default"
+19:21:28.892 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:28.895 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 2 ms. Found 3 JPA repository interfaces.
+19:21:29.056 INFO  HikariDataSource - HikariPool-4 - Starting...
+19:21:29.058 INFO  HikariPool - HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:security user=SA
+19:21:29.059 INFO  HikariDataSource - HikariPool-4 - Start completed.
+19:21:29.060 INFO  FlywayExecutor - Database: jdbc:h2:mem:security (H2 2.2)
+19:21:29.061 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:29.064 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:29.064 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.002s)
+19:21:29.065 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:29.070 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:29.072 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:29.079 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:29.082 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:29.095 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:29.099 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.016s)
+19:21:29.114 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:29.116 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:29.121 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:29.176 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:29.178 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:29.187 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:29.441 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:29.487 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:29.691 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:21:29.691 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:21:29.692 INFO  TestDispatcherServlet - Completed initialization in 1 ms
+19:21:29.719 INFO  app SecurityTest - Started SecurityTest in 0.986 seconds (process running for 16.097)
+19:21:29.721 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:21:29.721 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:29.721 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:29.722 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:29.730 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:29.748 WARN  HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/login' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+19:21:29.925 INFO  app SecurityAuditListener - Login: user=olena
+19:21:30.010 WARN  app SecurityAuditListener - Login failed: user=olena, reason=BadCredentialsException
+19:21:30.026 INFO  app ServiceTimingAspect - UserService.register(..) took 1 ms
+19:21:30.027 WARN  app AuthController - Registration rejected: password length is invalid
+19:21:30.065 INFO  app ServiceTimingAspect - UserService.register(..) took 4 ms
+19:21:30.066 WARN  app AuthController - Registration rejected: username or email is already in use
+19:21:30.152 INFO  app ServiceTimingAspect - UserService.register(..) took 78 ms
+19:21:30.153 INFO  app AuthController - User registered: id=4, confirmed=false
+19:21:30.214 ERROR app MailService - Email failed: Authentication failed
+19:21:30.225 WARN  app SecurityAuditListener - Login failed: user=reader, reason=DisabledException
+19:21:30.231 INFO  app ServiceTimingAspect - UserService.confirm(..) took 3 ms
+19:21:30.233 INFO  app AuthController - Email confirmed
+19:21:30.310 INFO  app SecurityAuditListener - Login: user=reader
+19:21:30.482 INFO  app ServiceTimingAspect - CatalogService.search(..) took 6 ms
+19:21:30.493 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:21:30.497 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 3 ms
+19:21:30.516 INFO  app ServiceTimingAspect - CatalogService.updateBook(..) took 1 ms
+19:21:30.518 INFO  app BookFormController - Book updated: id=2
+19:21:30.521 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:30.525 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 3 ms
+19:21:30.539 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:30.542 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 2 ms
+19:21:30.552 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 1 ms
+19:21:30.553 INFO  app ServiceTimingAspect - CatalogService.get(..) took 0 ms
+19:21:30.554 INFO  app ServiceTimingAspect - UserService.get(..) took 0 ms
+19:21:30.555 INFO  app ServiceTimingAspect - CommentService.add(..) took 2 ms
+19:21:30.556 INFO  app CommentsController - Comment added: id=4, bookId=1
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.882 s -- in sumdu.edu.ua.web.SecurityTest
+[INFO] Running sumdu.edu.ua.web.mail.NewBookEmailTest
+19:21:30.606 INFO  AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [sumdu.edu.ua.web.mail.NewBookEmailTest]: NewBookEmailTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:21:30.612 INFO  SpringBootTestContextBootstrapper - Found @SpringBootConfiguration sumdu.edu.ua.web.AppInit for test class sumdu.edu.ua.web.mail.NewBookEmailTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:30.633 INFO  app NewBookEmailTest - Starting NewBookEmailTest using Java 21.0.13.1 with PID 3210 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:30.633 INFO  app NewBookEmailTest - No active profile set, falling back to 1 default profile: "default"
+19:21:30.765 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:30.768 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 2 ms. Found 3 JPA repository interfaces.
+19:21:31.525 INFO  HikariDataSource - HikariPool-5 - Starting...
+19:21:31.530 INFO  HikariPool - HikariPool-5 - Added connection conn40: url=jdbc:h2:mem:mail user=SA
+19:21:31.531 INFO  HikariDataSource - HikariPool-5 - Start completed.
+19:21:31.535 INFO  FlywayExecutor - Database: jdbc:h2:mem:mail (H2 2.2)
+19:21:31.538 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:31.548 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:31.549 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.009s)
+19:21:31.551 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:31.564 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:31.569 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:31.582 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:31.590 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:31.619 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:31.627 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.034s)
+19:21:31.709 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:31.713 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:31.727 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:31.832 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:31.835 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:31.899 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:33.034 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:33.221 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:34.122 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:21:34.122 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:21:34.124 INFO  TestDispatcherServlet - Completed initialization in 2 ms
+19:21:34.173 INFO  app NewBookEmailTest - Started NewBookEmailTest in 3.558 seconds (process running for 20.551)
+19:21:34.176 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:21:34.176 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:34.176 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:34.177 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:34.178 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:34.179 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:34.199 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:34.256 WARN  HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/books/add' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+19:21:34.273 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 4 ms
+19:21:34.274 INFO  app BookFormController - Book added: id=8
+19:21:34.328 ERROR app MailService - Email failed: bad credentials
+19:21:34.365 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 1 ms
+19:21:34.366 INFO  app BookFormController - Book added: id=9
+19:21:34.370 INFO  app MailService - Email sent: subject=Нова книга в каталозі
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.781 s -- in sumdu.edu.ua.web.mail.NewBookEmailTest
+[INFO] Running sumdu.edu.ua.web.mail.EmailTemplateProcessorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in sumdu.edu.ua.web.mail.EmailTemplateProcessorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ web ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ web ---
+[INFO] Replacing main artifact /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar.original
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ web ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running sumdu.edu.ua.web.CommentDeleteExceptionIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:21:36.485 INFO  app CommentDeleteExceptionIT - Starting CommentDeleteExceptionIT using Java 21.0.13.1 with PID 3420 (started by runner in /home/runner/work/bookapp-labs/bookapp-labs/web)
+19:21:36.493 INFO  app CommentDeleteExceptionIT - No active profile set, falling back to 1 default profile: "default"
+19:21:37.357 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:21:37.393 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 29 ms. Found 3 JPA repository interfaces.
+19:21:39.682 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:21:39.837 INFO  HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:delete user=SA
+19:21:39.838 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:21:39.890 INFO  FlywayExecutor - Database: jdbc:h2:mem:delete (H2 2.2)
+19:21:39.911 WARN  Database - Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+19:21:39.941 INFO  JdbcTableSchemaHistory - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+19:21:39.944 INFO  DbValidate - Successfully validated 4 migrations (execution time 00:00.022s)
+19:21:39.950 INFO  JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+19:21:39.988 INFO  DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+19:21:39.996 INFO  DbMigrate - Migrating schema "PUBLIC" to version "1 - init"
+19:21:40.021 INFO  DbMigrate - Migrating schema "PUBLIC" to version "2 - seed books"
+19:21:40.029 INFO  DbMigrate - Migrating schema "PUBLIC" to version "3 - user accounts"
+19:21:40.058 INFO  DbMigrate - Migrating schema "PUBLIC" with repeatable migration "demo data"
+19:21:40.083 INFO  DbMigrate - Successfully applied 4 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.049s)
+19:21:40.213 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:21:40.249 INFO  Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+19:21:40.276 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:21:40.373 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:21:41.071 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:21:41.089 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:21:41.150 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:21:41.676 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+19:21:42.920 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:21:43.179 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:21:43.906 INFO  SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+19:21:43.906 INFO  TestDispatcherServlet - Initializing Servlet ''
+19:21:43.908 INFO  TestDispatcherServlet - Completed initialization in 1 ms
+19:21:44.008 INFO  app CommentDeleteExceptionIT - Started CommentDeleteExceptionIT in 7.903 seconds (process running for 9.097)
+19:21:44.087 INFO  app StartupReport - BookApp started, port=null, defaultPageSize=5
+19:21:44.088 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:21:44.088 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:21:44.088 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:21:44.089 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:21:44.090 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:21:44.090 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:21:44.091 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:21:44.092 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:21:44.104 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:21:44.125 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:21:44.177 WARN  HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/comments/delete' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+19:21:44.238 WARN  app GlobalApiExceptionHandler - Book not found: Книгу з id 1 не знайдено
+19:21:44.307 INFO  app CommentsController - Comment deleted: id=2, bookId=1
+19:21:44.339 WARN  app GlobalApiExceptionHandler - Invalid delete request: Не вказано час створення коментаря
+19:21:44.352 INFO  app GlobalApiExceptionHandler - Delete refused: Коментар створено більше ніж 24 години тому і не може бути видалений
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.648 s -- in sumdu.edu.ua.web.CommentDeleteExceptionIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ web ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ web ---
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/pom.xml to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.pom
+[INFO] Installing /home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar to /home/runner/.m2/repository/sumdu/edu/ua/web/1.0.0/web-1.0.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for BookApp 1.0.0:
+[INFO] 
+[INFO] BookApp ............................................ SUCCESS [  0.136 s]
+[INFO] BookApp core ....................................... SUCCESS [  3.425 s]
+[INFO] BookApp persistence ................................ SUCCESS [  5.377 s]
+[INFO] BookApp web ........................................ SUCCESS [ 31.355 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.602 s
+[INFO] Finished at: 2026-12-23T19:21:44Z
+[INFO] ------------------------------------------------------------------------

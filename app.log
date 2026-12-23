@@ -1,0 +1,111 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+19:22:19.209 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+19:22:19.212 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+19:22:20.170 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:22:20.215 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 39 ms. Found 3 JPA repository interfaces.
+19:22:21.643 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+19:22:21.665 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+19:22:21.670 INFO  StandardService - Starting service [Tomcat]
+19:22:21.670 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+19:22:21.724 INFO  [/] - Initializing Spring embedded WebApplicationContext
+19:22:21.726 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2448 ms
+19:22:22.360 INFO  HikariDataSource - HikariPool-1 - Starting...
+19:22:22.602 INFO  HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4e9e0c6
+19:22:22.604 INFO  HikariDataSource - HikariPool-1 - Start completed.
+19:22:22.639 INFO  FlywayExecutor - Database: jdbc:postgresql://localhost:5432/mpf_labs (PostgreSQL 16.16)
+19:22:22.678 INFO  JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+19:22:22.681 INFO  DbValidate - Successfully validated 3 migrations (execution time 00:00.019s)
+19:22:22.697 INFO  JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+19:22:22.770 INFO  DbMigrate - Current version of schema "public": << Empty Schema >>
+19:22:22.780 INFO  DbMigrate - Migrating schema "public" to version "1 - init"
+19:22:22.829 INFO  DbMigrate - Migrating schema "public" to version "2 - seed books"
+19:22:22.851 INFO  DbMigrate - Migrating schema "public" to version "3 - user accounts"
+19:22:22.889 INFO  DbMigrate - Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.054s)
+19:22:23.004 INFO  LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:22:23.096 INFO  Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+19:22:23.140 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+19:22:23.569 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+19:22:24.618 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:22:24.663 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:22:24.838 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+19:22:25.610 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+19:22:26.468 INFO  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name bookUserDetailsService
+19:22:26.651 INFO  EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+19:22:27.199 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+19:22:27.211 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+19:22:27.227 INFO  app AppInit - Started AppInit in 8.478 seconds (process running for 9.287)
+19:22:27.306 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+19:22:27.307 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.CommentServiceLoggingAspect
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.aop.ServiceTimingAspect
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AdminInitializer
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityConfig$$SpringCGLIB$$0
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.SecurityAuditListener
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.security.AuthController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailTemplateProcessor
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.MailService
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.mail.EmailFreemarkerConfig$$SpringCGLIB$$0
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksApiController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.UserPagesController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsApiController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.GlobalApiExceptionHandler
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookPagesController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ErrorPagesController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BookFormController
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.PageExceptionHandler
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.core.security.BookUserDetailsService
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+19:22:27.307 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.UserService
+19:22:27.308 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CatalogRepositoryAdapter
+19:22:27.308 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.UserRepositoryAdapter
+19:22:27.308 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.adapter.CommentRepositoryAdapter
+19:22:27.308 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.PersistenceConfig$$SpringCGLIB$$0
+19:22:27.308 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+19:22:27.317 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+19:22:27.622 INFO  app ServiceTimingAspect - UserService.createAdminIfMissing(..) took 276 ms
+19:22:27.634 INFO  app AdminInitializer - Administrator created: admin
+19:22:27.652 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:22:27.652 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:22:27.654 INFO  DispatcherServlet - Completed initialization in 2 ms
+19:22:28.140 INFO  app ServiceTimingAspect - CatalogService.search(..) took 30 ms
+19:22:30.916 INFO  app ServiceTimingAspect - UserService.register(..) took 80 ms
+19:22:30.917 INFO  app AuthController - User registered: id=2, confirmed=true
+19:22:31.317 INFO  app SecurityAuditListener - Login: user=student
+19:22:31.333 INFO  app ServiceTimingAspect - CatalogService.search(..) took 6 ms
+19:22:31.416 WARN  PageNotFound - No mapping for GET /favicon.ico
+19:22:31.420 WARN  app PageExceptionHandler - GET /favicon.ico -> 404: No endpoint GET /favicon.ico.
+19:22:31.506 INFO  app ServiceTimingAspect - CatalogService.get(..) took 12 ms
+19:22:31.530 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 23 ms
+19:22:31.673 INFO  app ServiceTimingAspect - UserService.getByUsername(..) took 3 ms
+19:22:31.677 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:22:31.680 INFO  app ServiceTimingAspect - UserService.get(..) took 3 ms
+19:22:31.685 INFO  app ServiceTimingAspect - CommentService.add(..) took 11 ms
+19:22:31.691 INFO  app CommentsController - Comment added: id=1, bookId=1
+19:22:31.701 INFO  app ServiceTimingAspect - CatalogService.get(..) took 1 ms
+19:22:31.707 INFO  app ServiceTimingAspect - CommentService.findByBook(..) took 5 ms
+19:22:31.948 INFO  app SecurityAuditListener - Logout: user=student
+19:22:32.191 INFO  app SecurityAuditListener - Login: user=admin
+19:22:32.204 INFO  app ServiceTimingAspect - CatalogService.search(..) took 4 ms
+19:22:32.393 INFO  app ServiceTimingAspect - CatalogService.addBook(..) took 2 ms
+19:22:32.394 INFO  app BookFormController - Book added: id=8
+19:22:32.394 INFO  app MailService - Email skipped: app.mail.to is not set
+19:22:32.407 INFO  app ServiceTimingAspect - CatalogService.search(..) took 7 ms
+19:22:34.272 INFO  app StartupReport - Lifecycle: bean destroyed
+19:22:34.273 INFO  LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+19:22:34.275 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+19:22:34.284 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.
