@@ -1,0 +1,19 @@
+$ psql mpf_labs
+ username | role  | enabled 
+----------+-------+---------
+ admin    | ADMIN | t
+ student  | USER  | t
+(2 rows)
+
+ id |     title      |    author     
+----+----------------+---------------
+  8 | Лісова пісня   | Леся Українка
+  7 | Effective Java | Joshua Bloch
+  6 | Clean Code     | Robert Martin
+(3 rows)
+
+ id | username | title  |               text               
+----+----------+--------+----------------------------------
+  1 | student  | Кобзар | Коментар збережено в PostgreSQL.
+(1 row)
+
