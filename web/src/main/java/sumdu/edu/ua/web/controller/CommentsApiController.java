@@ -11,7 +11,10 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.core.service.UserService;
 import sumdu.edu.ua.web.dto.CommentRequest;
+
+import java.security.Principal;
 
 /** Додавання та видалення відгуків. */
 @RestController
@@ -20,15 +23,17 @@ public class CommentsApiController {
     private static final Logger log = LoggerFactory.getLogger(CommentsApiController.class);
 
     private final CommentService comments;
+    private final UserService users;
 
-    public CommentsApiController(CommentService comments) {
+    public CommentsApiController(CommentService comments, UserService users) {
         this.comments = comments;
+        this.users = users;
     }
 
     @PostMapping("/api/comments")
     @ResponseStatus(HttpStatus.CREATED)
-    public Comment add(@RequestBody CommentRequest request) {
-        Comment saved = comments.add(request.bookId(), request.userId(), request.text());
+    public Comment add(@RequestBody CommentRequest request, Principal principal) {
+        Comment saved = comments.add(request.bookId(), users.getByUsername(principal.getName()).getId(), request.text());
         log.info("Comment added: id={}, bookId={}, length={}",
                 saved.getId(), saved.getBookId(), saved.getText().length());
         return saved;

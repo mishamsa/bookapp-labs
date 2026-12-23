@@ -9,6 +9,7 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.exception.ValidationException;
@@ -17,7 +18,7 @@ import sumdu.edu.ua.web.mail.MailService;
 
 import java.time.Year;
 
-/** Форма додавання книги. */
+/** Форма додавання та редагування книги. */
 @Controller
 public class BookFormController {
 
@@ -41,6 +42,30 @@ public class BookFormController {
     public String form(Model model) {
         model.addAttribute("book", new Book(null, "", "", Year.now().getValue()));
         return "book-form";
+    }
+
+    @GetMapping("/books/{id}/edit")
+    public String editForm(@PathVariable long id, Model model) {
+        model.addAttribute("book", catalog.get(id));
+        model.addAttribute("editId", id);
+        return "book-form";
+    }
+
+    @PostMapping("/books/{id}/edit")
+    public String edit(@PathVariable long id, @ModelAttribute("book") Book book, BindingResult result, Model model) {
+        model.addAttribute("editId", id);
+        if (result.hasErrors()) {
+            return "book-form";
+        }
+        try {
+            catalog.updateBook(id, book);
+            log.info("Book updated: id={}", id);
+        } catch (ValidationException e) {
+            log.warn("Book rejected: {}", e.getMessage());
+            result.reject("form.invalid");
+            return "book-form";
+        }
+        return "redirect:/books/" + id;
     }
 
     @PostMapping("/books/add")

@@ -49,6 +49,12 @@ public class MailService {
         send(settings.to(), "Нова книга в каталозі", html);
     }
 
+    /** Надсилає посилання для підтвердження адреси нового користувача. */
+    public void sendConfirmationEmail(String to, String username, String link) {
+        String html = templates.process("confirm.ftl", Map.of("username", username, "link", link));
+        send(to, "Підтвердження реєстрації", html);
+    }
+
     private void send(String to, String subject, String html) {
         try {
             MimeMessage message = mailSender.createMimeMessage();

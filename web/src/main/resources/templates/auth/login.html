@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{auth.login})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{auth.login}">Увійти</h1>
+<p class="error" role="alert" th:if="${param.error}" th:text="#{auth.failed}">Помилка входу</p>
+<p role="status" th:if="${param.logout}" th:text="#{auth.loggedOut}">Ви вийшли</p>
+<p role="status" th:if="${param.registered}" th:text="#{auth.registered}">Створено</p>
+<p role="status" th:if="${param.check}" th:text="#{auth.checkMail}">Перевірте пошту</p>
+<p role="status" th:if="${param.confirmed}" th:text="#{auth.confirmed}">Підтверджено</p>
+<form th:action="@{/login}" method="post">
+  <label><span th:text="#{auth.username}">Логін</span> <input name="username" autocomplete="username" required></label>
+  <label><span th:text="#{auth.password}">Пароль</span> <input name="password" type="password" autocomplete="current-password" required></label>
+  <button id="submit" th:text="#{auth.login}">Увійти</button>
+</form>
+</body>
+</html>

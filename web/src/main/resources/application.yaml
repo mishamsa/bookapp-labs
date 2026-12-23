@@ -29,17 +29,11 @@ spring:
     hibernate:
       # Схему створює лише Flyway, Hibernate її не змінює
       ddl-auto: none
-    show-sql: true
     open-in-view: false
-    properties:
-      hibernate.format_sql: true
   flyway:
     enabled: true
     # demo містить тестових користувачів і відгуки
     locations: classpath:db/migration,classpath:db/demo
-  h2:
-    console:
-      enabled: true
 
 server:
   port: 8080
@@ -47,6 +41,10 @@ server:
 app:
   title: BookApp
   default-page-size: 5
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  registration:
+    # true: новий користувач має підтвердити адресу за посиланням із листа
+    confirm-email: ${CONFIRM_EMAIL:false}
   mail:
     # Без адреси отримувача листи не надсилаються
     to: ${MAIL_TO:}

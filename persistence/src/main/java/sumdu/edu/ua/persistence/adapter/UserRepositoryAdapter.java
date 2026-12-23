@@ -32,7 +32,40 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
         return users.findById(id).map(UserRepositoryAdapter::toDomain);
     }
 
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return users.findByUsername(username).map(UserRepositoryAdapter::toDomain);
+    }
+
+    @Override
+    public Optional<User> findByConfirmationCode(String code) {
+        return users.findByConfirmationCode(code).map(UserRepositoryAdapter::toDomain);
+    }
+
+    @Override
+    public boolean isTaken(String username, String email) {
+        return users.existsByUsernameOrEmail(username, email);
+    }
+
+    @Override
+    public User save(User user) {
+        UserEntity entity = user.getId() == null
+                ? new UserEntity()
+                : users.findById(user.getId()).orElseThrow();
+        entity.setUsername(user.getUsername());
+        entity.setPassword(user.getPassword());
+        entity.setRole(user.getRole());
+        entity.setEmail(user.getEmail());
+        entity.setEnabled(user.isEnabled());
+        entity.setConfirmationCode(user.getConfirmationCode());
+        return toDomain(users.save(entity));
+    }
+
     private static User toDomain(UserEntity entity) {
-        return new User(entity.getId(), entity.getUsername(), entity.getPassword(), entity.getRole());
+        User user = new User(entity.getId(), entity.getUsername(), entity.getPassword(), entity.getRole());
+        user.setEmail(entity.getEmail());
+        user.setEnabled(entity.isEnabled());
+        user.setConfirmationCode(entity.getConfirmationCode());
+        return user;
     }
 }

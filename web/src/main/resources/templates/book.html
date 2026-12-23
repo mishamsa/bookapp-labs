@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}">
 <head th:replace="~{fragments/header :: head(${book.title})}"></head>
 <body>
 <header th:replace="~{fragments/header :: header}"></header>
 <h1 th:text="${book.title}">Кобзар</h1>
 <p><span th:text="${book.author}">Тарас Шевченко</span>, <span th:text="${book.year}">1840</span></p>
-<form th:action="@{/books/delete}" method="post">
+<p sec:authorize="hasRole('ADMIN')"><a th:href="@{/books/{id}/edit(id=${book.id})}" th:text="#{form.edit}">Редагувати книгу</a></p>
+<form sec:authorize="hasRole('ADMIN')" th:action="@{/books/delete}" method="post">
   <input type="hidden" name="id" th:value="${book.id}">
   <button th:text="#{book.delete}">Видалити книгу</button>
 </form>
@@ -16,7 +17,7 @@
     <a th:href="@{/users/{id}/comments(id=${comment.userId})}" th:text="${comment.author}">olena</a>
     <time th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026 12:00</time>
     <p th:text="${comment.text}">Текст</p>
-    <form th:action="@{/comments/delete}" method="post">
+    <form sec:authorize="hasRole('ADMIN')" th:action="@{/comments/delete}" method="post">
       <input type="hidden" name="bookId" th:value="${book.id}">
       <input type="hidden" name="commentId" th:value="${comment.id}">
       <button th:text="#{comments.delete}">Видалити</button>
@@ -26,11 +27,6 @@
 <h2 th:text="#{comments.new}">Новий відгук</h2>
 <form th:action="@{/comments}" method="post">
   <input type="hidden" name="bookId" th:value="${book.id}">
-  <label><span th:text="#{comments.author}">Автор</span>
-    <select name="userId">
-      <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.username}">olena</option>
-    </select>
-  </label>
   <label><span th:text="#{comments.text}">Текст</span> <textarea name="text" rows="3" maxlength="1000" required></textarea></label>
   <button th:text="#{comments.add}">Додати відгук</button>
 </form>

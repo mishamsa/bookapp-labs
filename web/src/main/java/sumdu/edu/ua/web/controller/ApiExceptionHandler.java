@@ -7,6 +7,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
@@ -47,6 +48,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(CommentTooOldException.class)
     public ResponseEntity<ApiError> tooOld(CommentTooOldException e, HttpServletRequest request) {
         return clientError(HttpStatus.CONFLICT, e.getMessage(), request);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiError> forbidden(AccessDeniedException e, HttpServletRequest request) {
+        return clientError(HttpStatus.FORBIDDEN, e.getMessage(), request);
     }
 
     @ExceptionHandler(Exception.class)

@@ -11,4 +11,12 @@ public interface UserRepositoryPort {
     List<User> findAll();
 
     Optional<User> findById(long id);
+
+    Optional<User> findByUsername(String username);
+
+    Optional<User> findByConfirmationCode(String code);
+
+    boolean isTaken(String username, String email);
+
+    User save(User user);
 }

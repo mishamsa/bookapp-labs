@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.core.service.UserService;
+
+import java.security.Principal;
 
 /** Форми відгуків на сторінці книги. */
 @Controller
@@ -15,14 +18,16 @@ public class CommentsController {
     private static final Logger log = LoggerFactory.getLogger(CommentsController.class);
 
     private final CommentService comments;
+    private final UserService users;
 
-    public CommentsController(CommentService comments) {
+    public CommentsController(CommentService comments, UserService users) {
         this.comments = comments;
+        this.users = users;
     }
 
     @PostMapping("/comments")
-    public String add(@RequestParam long bookId, @RequestParam long userId, @RequestParam String text) {
-        Comment saved = comments.add(bookId, userId, text);
+    public String add(@RequestParam long bookId, @RequestParam String text, Principal principal) {
+        Comment saved = comments.add(bookId, users.getByUsername(principal.getName()).getId(), text);
         log.info("Comment added: id={}, bookId={}", saved.getId(), bookId);
         return "redirect:/books/" + bookId;
     }

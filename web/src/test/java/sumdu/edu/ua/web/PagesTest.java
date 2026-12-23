@@ -4,12 +4,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Locale;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -20,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:pages")
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = "ADMIN")
 class PagesTest {
 
     private static final Locale UKRAINIAN = Locale.forLanguageTag("uk");
@@ -45,7 +48,7 @@ class PagesTest {
 
     @Test
     void addsBookThroughForm() throws Exception {
-        mvc.perform(post("/books/add").param("title", "Лісова пісня").param("author", "Леся Українка").param("year", "1911"))
+        mvc.perform(post("/books/add").with(csrf()).param("title", "Лісова пісня").param("author", "Леся Українка").param("year", "1911"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/books?sort=id,desc"));
         mvc.perform(get("/books").param("q", "лісова"))
@@ -54,16 +57,16 @@ class PagesTest {
 
     @Test
     void returnsFormWithErrors() throws Exception {
-        mvc.perform(post("/books/add").param("title", "").param("author", "A").param("year", "2000"))
+        mvc.perform(post("/books/add").with(csrf()).param("title", "").param("author", "A").param("year", "2000"))
                 .andExpect(view().name("book-form"))
                 .andExpect(model().errorCount(1));
-        mvc.perform(post("/books/add").param("title", "T").param("author", "A").param("year", "abc").locale(UKRAINIAN))
+        mvc.perform(post("/books/add").with(csrf()).param("title", "T").param("author", "A").param("year", "abc").locale(UKRAINIAN))
                 .andExpect(content().string(containsString("Рік має бути цілим числом")));
     }
 
     @Test
     void escapesUserText() throws Exception {
-        mvc.perform(post("/comments").param("bookId", "2").param("userId", "2").param("text", "<script>x</script>"))
+        mvc.perform(post("/comments").with(csrf()).param("bookId", "2").param("text", "<script>x</script>"))
                 .andExpect(redirectedUrl("/books/2"));
         mvc.perform(get("/books/2"))
                 .andExpect(content().string(not(containsString("<script>"))));
@@ -83,7 +86,7 @@ class PagesTest {
                 .andExpect(status().isNotFound())
                 .andExpect(content().string(containsString("Error 404")));
         mvc.perform(get("/unknown")).andExpect(status().isNotFound());
-        mvc.perform(post("/comments/delete").param("bookId", "1").param("commentId", "1"))
+        mvc.perform(post("/comments/delete").with(csrf()).param("bookId", "1").param("commentId", "1"))
                 .andExpect(status().isConflict());
     }
 }

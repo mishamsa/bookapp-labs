@@ -41,7 +41,7 @@ class ApplicationContextTest {
     @Test
     void readsCustomPropertiesAndUsesThemInControllers() {
         assertEquals(3, properties.defaultPageSize());
-        var response = http.getForEntity("/api/books", String.class);
+        var response = http.withBasicAuth("admin", "admin123").getForEntity("/api/books", String.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertTrue(response.getBody().contains("\"size\":3"));
     }

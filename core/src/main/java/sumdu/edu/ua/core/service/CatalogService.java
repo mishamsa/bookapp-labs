@@ -1,5 +1,6 @@
 package sumdu.edu.ua.core.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sumdu.edu.ua.core.domain.Book;
@@ -33,12 +34,14 @@ public class CatalogService {
     }
 
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public Book addBook(Book book) {
         validate(book);
         return books.save(new Book(null, book.getTitle().trim(), book.getAuthor().trim(), book.getYear()));
     }
 
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public Book updateBook(long id, Book book) {
         validate(book);
         get(id); // 404, якщо книги немає
@@ -46,6 +49,7 @@ public class CatalogService {
     }
 
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteBook(long id) {
         get(id);
         books.delete(id);

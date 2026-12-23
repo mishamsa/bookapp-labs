@@ -1,42 +1,52 @@
-"""Дії користувача у браузері та скріншоти."""
-import re
+"""Реєстрація, підтвердження пошти, робота під USER і ADMIN."""
+MAILPIT = "http://localhost:8025"
+
+
+def login(page, base, username, password):
+    page.goto(base + "/login")
+    page.fill("input[name=username]", username)
+    page.fill("input[name=password]", password)
+    page.click("#submit")
 
 
 def run(browser, base, out):
     def shot(page, name, **options):
         page.screenshot(path=out / f"{name}.png", **options)
 
-    page = browser.new_page(viewport={"width": 1000, "height": 300}, locale="uk-UA")
+    def new_page():
+        return browser.new_page(viewport={"width": 1000, "height": 300}, locale="uk-UA")
+
+    page = new_page()
     page.goto(base + "/books")
-    shot(page, "books", full_page=True)
+    shot(page, "login", full_page=True)
+    page.goto(base + "/register")
+    page.fill("input[name=username]", "reader")
+    page.fill("input[name=email]", "reader@example.com")
+    page.fill("input[name=password]", "secret-123")
+    shot(page, "register", full_page=True)
+    page.click("#submit")
+    page.wait_for_url("**/login?check")
+
+    mail = browser.new_page(viewport={"width": 1280, "height": 640}, locale="uk-UA")
+    mail.goto(MAILPIT + "/view/latest")
+    mail.wait_for_timeout(2500)
+    shot(mail, "mail")
+    mail.goto(MAILPIT + "/view/latest.html")
+    page.goto(mail.get_attribute("a", "href"))
+    shot(page, "confirmed", full_page=True)
+
+    login(page, base, "reader", "secret-123")
     page.goto(base + "/books/1")
-    page.select_option("select[name=userId]", label="olena")
-    page.fill("textarea[name=text]", "Додано через форму, збережено через Hibernate.")
+    page.fill("textarea[name=text]", "Коментар звичайного користувача.")
     page.click("text=Додати відгук")
     page.wait_for_load_state()
-    shot(page, "book", full_page=True)
-    page.click("text=olena >> nth=0")
-    page.wait_for_url("**/users/*/comments")
     shot(page, "user", full_page=True)
+    page.goto(base + "/books/add")
+    shot(page, "forbidden", full_page=True)
+    page.click("text=Вийти")
+    page.wait_for_url("**/login?logout")
 
-    console = browser.new_page(viewport={"width": 1200, "height": 640}, locale="en-US")
-    console.goto(base + "/h2-console")
-    console.fill("input[name=url]", "jdbc:h2:file:./data/library;AUTO_SERVER=TRUE")
-    console.fill("input[name=user]", "sa")
-    console.click("input[type=submit]")
-    console.wait_for_timeout(1500)
-    query = console.frame(name="h2query")
-    query.fill("textarea", 'SELECT "installed_rank", "version", "description", "success" FROM "flyway_schema_history";')
-    query.click("input[value=Run]")
-    console.wait_for_timeout(1000)
-    shot(console, "h2-flyway")
-    query.fill("textarea", "SELECT c.id, b.title, u.username, c.text FROM comments c JOIN books b ON b.id = c.book_id JOIN users u ON u.id = c.user_id;")
-    query.click("input[value=Run]")
-    console.wait_for_timeout(1000)
-    shot(console, "h2-comments")
-
-
-def logs(lines):
-    flyway = [l for l in lines if re.search(r"DbMigrate|DbValidate|HikariPool.*Start completed", l)]
-    start = max(i for i, l in enumerate(lines) if "insert" in l and i > 0 and lines[i - 1].startswith("Hibernate:"))
-    return {"hibernate": flyway + ["..."] + [l for l in lines[start - 1:start + 45]]}
+    login(page, base, "admin", "wrong-password")
+    login(page, base, "admin", "admin123")
+    page.goto(base + "/books/1")
+    shot(page, "admin", full_page=True)

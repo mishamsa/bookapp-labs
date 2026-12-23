@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:controllers")
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = "ADMIN")
 class ApiControllersTest {
 
     @Autowired
@@ -50,7 +52,7 @@ class ApiControllersTest {
 
     @Test
     void addsComment() throws Exception {
-        mvc.perform(json(post("/api/comments"), "{\"bookId\":2,\"userId\":2,\"text\":\"Гарна книга\"}"))
+        mvc.perform(json(post("/api/comments"), "{\"bookId\":2,\"text\":\"Гарна книга\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber());
     }

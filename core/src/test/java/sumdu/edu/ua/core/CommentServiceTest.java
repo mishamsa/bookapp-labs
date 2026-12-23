@@ -34,7 +34,7 @@ class CommentServiceTest {
 
     private final InMemoryComments repo = new InMemoryComments();
     private final CommentService service = new CommentService(
-            repo, new CatalogService(new OneBook()), new UserService(new OneUser()), Clock.fixed(NOW, ZoneOffset.UTC));
+            repo, new CatalogService(new OneBook()), new UserService(new OneUser(), null), Clock.fixed(NOW, ZoneOffset.UTC));
 
     @Test
     void addsTrimmedComment() {
@@ -102,6 +102,22 @@ class CommentServiceTest {
 
         public Optional<User> findById(long id) {
             return id == 7 ? Optional.of(new User(7L, "olena", "hash", "USER")) : Optional.empty();
+        }
+
+        public Optional<User> findByUsername(String username) {
+            throw new UnsupportedOperationException();
+        }
+
+        public Optional<User> findByConfirmationCode(String code) {
+            throw new UnsupportedOperationException();
+        }
+
+        public boolean isTaken(String username, String email) {
+            throw new UnsupportedOperationException();
+        }
+
+        public User save(User user) {
+            throw new UnsupportedOperationException();
         }
     }
 

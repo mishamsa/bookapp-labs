@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(#{auth.register})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{auth.register}">Реєстрація</h1>
+<p class="error" role="alert" th:if="${errorKey != null}" th:text="${#messages.msg(errorKey)}">Помилка</p>
+<form th:action="@{/register}" method="post">
+  <label><span th:text="#{auth.username}">Логін</span> <input name="username" th:value="${username}" minlength="3" maxlength="64" autocomplete="username" required></label>
+  <label><span th:text="#{auth.email}">Електронна пошта</span> <input name="email" type="email" th:value="${email}" maxlength="255" autocomplete="email" required></label>
+  <label><span th:text="#{auth.password}">Пароль</span> <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+  <button id="submit" th:text="#{auth.submit}">Зареєструватися</button>
+</form>
+</body>
+</html>
