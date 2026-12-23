@@ -1,0 +1,7 @@
+# Тести працюють на H2 у пам'яті з тестовими користувачами; адресу бази задає кожен тест
+spring:
+  datasource:
+    username: sa
+    password: ""
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo

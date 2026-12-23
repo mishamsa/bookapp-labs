@@ -40,6 +40,7 @@ class SecurityTest {
         mvc.perform(get("/books")).andExpect(redirectedUrlPattern("**/login"));
         mvc.perform(get("/api/books")).andExpect(status().isUnauthorized());
         mvc.perform(get("/login")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/health")).andExpect(status().isOk());
     }
 
     @Test

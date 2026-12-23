@@ -50,6 +50,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/login", "/register", "/confirm").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers("/books/add", "/books/*/edit").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/books/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/books/**", "/comments/delete").hasRole("ADMIN")

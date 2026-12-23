@@ -2,9 +2,10 @@ spring:
   application:
     name: bookapp
   datasource:
-    url: jdbc:h2:file:./data/library;AUTO_SERVER=TRUE
-    username: sa
-    password: ""
+    # Усі доступи надходять зі змінних середовища, значення за замовчуванням лише для локального запуску
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:mpf_labs}}
+    username: ${SPRING_DATASOURCE_USERNAME:mpf_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:mpf_pass}
   messages:
     basename: messages
     encoding: UTF-8
@@ -27,26 +28,42 @@ spring:
       mail.smtp.timeout: 5000
   jpa:
     hibernate:
-      # Схему створює лише Flyway, Hibernate її не змінює
-      ddl-auto: none
+      # Схему змінює лише Flyway, Hibernate перевіряє відповідність сутностей
+      ddl-auto: validate
     open-in-view: false
   flyway:
     enabled: true
-    # demo містить тестових користувачів і відгуки
-    locations: classpath:db/migration,classpath:db/demo
+    # Для локального запуску можна додати classpath:db/demo з тестовими користувачами
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
 
 server:
-  port: 8080
+  port: ${PORT:8080}
+  # Render приймає HTTPS і передає запит далі через HTTP
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    # Недоступна пошта не означає, що застосунок не працює
+    mail:
+      enabled: false
 
 app:
   title: BookApp
   default-page-size: 5
-  base-url: ${APP_BASE_URL:http://localhost:8080}
+  base-url: ${APP_BASE_URL:${RENDER_EXTERNAL_URL:http://localhost:8080}}
+  # Перший адміністратор створюється під час запуску, якщо задано пароль
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}
   registration:
     # true: новий користувач має підтвердити адресу за посиланням із листа
     confirm-email: ${CONFIRM_EMAIL:false}
   mail:
     # Без адреси отримувача листи не надсилаються
-    to: ${MAIL_TO:}
+    to: ${APP_MAIL_ADMIN:}
     from: ${MAIL_FROM:${MAIL_USERNAME:bookapp@example.com}}
     logo-url: https://raw.githubusercontent.com/mishamsa/bookapp-labs/lab7-freemarker/web/src/main/resources/static/img/logo.png

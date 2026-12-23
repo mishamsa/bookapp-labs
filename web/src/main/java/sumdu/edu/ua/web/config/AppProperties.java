@@ -7,8 +7,12 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 @ConfigurationProperties("app")
 public record AppProperties(@DefaultValue("BookApp") String title, @DefaultValue("5") int defaultPageSize,
                             @DefaultValue("http://localhost:8080") String baseUrl,
+                            @DefaultValue Admin admin,
                             @DefaultValue Registration registration,
                             @DefaultValue Mail mail) {
+
+    public record Admin(@DefaultValue("admin") String username, @DefaultValue("") String password) {
+    }
 
     public record Registration(@DefaultValue("false") boolean confirmEmail) {
     }

@@ -68,6 +68,16 @@ public class UserService {
         return users.save(user);
     }
 
+    /** Створює адміністратора, якщо такого логіна ще немає. Повертає true, якщо створено. */
+    @Transactional
+    public boolean createAdminIfMissing(String username, String password) {
+        if (users.findByUsername(username).isPresent()) {
+            return false;
+        }
+        users.save(new User(null, username, passwordEncoder.encode(password), "ADMIN"));
+        return true;
+    }
+
     /** Підтверджує адресу. Код діє один раз. */
     @Transactional
     public void confirm(String code) {
