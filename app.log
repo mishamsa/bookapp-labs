@@ -1,0 +1,54 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+18:59:20.013 INFO  app AppInit - Starting AppInit v1.0.0 using Java 21.0.13.1 with PID 2769 (/home/runner/work/bookapp-labs/bookapp-labs/web/target/web-1.0.0.jar started by runner in /home/runner/work/bookapp-labs/bookapp-labs)
+18:59:20.015 INFO  app AppInit - No active profile set, falling back to 1 default profile: "default"
+18:59:21.170 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+18:59:21.181 INFO  Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+18:59:21.185 INFO  StandardService - Starting service [Tomcat]
+18:59:21.185 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+18:59:21.217 INFO  [/] - Initializing Spring embedded WebApplicationContext
+18:59:21.218 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1138 ms
+18:59:21.320 INFO  app StartupReport - Lifecycle: bean created, dependencies injected
+18:59:21.637 INFO  HikariDataSource - HikariPool-1 - Starting...
+18:59:21.939 INFO  HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/books user=SA
+18:59:21.941 INFO  HikariDataSource - HikariPool-1 - Start completed.
+18:59:22.051 INFO  Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+18:59:22.072 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+18:59:22.096 INFO  app AppInit - Started AppInit in 2.497 seconds (process running for 3.128)
+18:59:22.100 INFO  app StartupReport - BookApp started, port=8080, defaultPageSize=5
+18:59:22.100 INFO  app StartupReport - DispatcherServlet is registered as 'dispatcherServlet', path=/
+18:59:22.100 INFO  app StartupReport - Bean: sumdu.edu.ua.web.AppInit$$SpringCGLIB$$0
+18:59:22.100 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.ServiceConfig$$SpringCGLIB$$0
+18:59:22.100 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.WebConfig$$SpringCGLIB$$0
+18:59:22.100 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.StartupReport
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.CommentsController
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.BooksController
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.web.controller.ApiExceptionHandler
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CatalogService
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCatalogRepository
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.persistence.JdbcCommentRepository
+18:59:22.101 INFO  app StartupReport - Bean: sumdu.edu.ua.core.service.CommentService
+18:59:22.106 INFO  app StartupReport - Bean: sumdu.edu.ua.web.config.AppProperties
+18:59:23.057 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+18:59:23.058 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+18:59:23.059 INFO  DispatcherServlet - Completed initialization in 1 ms
+18:59:23.240 INFO  app BooksController - Book added: id=8
+18:59:23.261 INFO  app BooksController - Book updated: id=8
+18:59:23.286 INFO  app CommentsController - Comment added: id=2, bookId=8, length=13
+18:59:23.323 INFO  app CommentsController - Comment deleted: id=2, bookId=8
+18:59:23.337 INFO  app BooksController - Book deleted: id=8
+18:59:23.352 WARN  app ApiExceptionHandler - GET /books/8 -> 404: Book 8 not found
+18:59:23.368 WARN  app ApiExceptionHandler - DELETE /books/1/comments/1 -> 409: Comment is older than 24 hours and cannot be deleted
+18:59:23.379 WARN  app ApiExceptionHandler - POST /books -> 400: title is required
+18:59:23.392 WARN  app ApiExceptionHandler - DELETE /books -> 405: Method 'DELETE' is not supported.
+18:59:32.220 INFO  HikariDataSource - HikariPool-1 - Shutdown initiated...
+18:59:32.223 INFO  HikariDataSource - HikariPool-1 - Shutdown completed.
+18:59:32.223 INFO  app StartupReport - Lifecycle: bean destroyed
