@@ -1,0 +1,42 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< sumdu.edu.ua:web >--------------------------
+[INFO] Building BookApp web 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec:3.3.0:java (default-cli) @ web ---
+18:54:58.161 INFO  Javalin - Starting Javalin ...
+18:54:58.162 INFO  Server - jetty-11.0.23; built: 2024-08-14T01:40:17.906Z; git: 6fcf5ccaebd7ca13a0cb96c96adca699a24080a0; jvm 21.0.13.1+2-LTS
+18:54:58.186 INFO  DefaultSessionIdManager - Session workerName=node0
+18:54:58.192 INFO  ContextHandler - Started o.e.j.s.ServletContextHandler@611ea728{/,null,AVAILABLE}
+18:54:58.195 INFO  AbstractConnector - Started ServerConnector@646f2205{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+18:54:58.199 INFO  Server - Started Server@26d69f27{STARTING}[11.0.23,sto=0] @2536ms
+18:54:58.199 INFO  Javalin - 
+       __                  ___           _____
+      / /___ __   ______ _/ (_)___      / ___/
+ __  / / __ `/ | / / __ `/ / / __ \    / __ \
+/ /_/ / /_/ /| |/ / /_/ / / / / / /   / /_/ /
+\____/\__,_/ |___/\__,_/_/_/_/ /_/    \____/
+
+       https://javalin.io/documentation
+
+18:54:58.200 INFO  Javalin - Javalin started in 91ms \o/
+18:54:58.202 INFO  Javalin - Listening on http://localhost:8080/
+18:54:58.207 INFO  Javalin - You are running Javalin 6.3.0 (released August 22, 2024. Your Javalin version is 853 days old. Consider checking for a newer version.).
+18:54:59.668 INFO  app JavalinBookApp - Request: GET /
+18:54:59.681 INFO  app JavalinBookApp - Request: GET /api/books
+18:55:00.134 INFO  app JavalinBookApp - Request: GET /api/books
+18:55:00.763 INFO  app JavalinBookApp - Request: GET /api/books/1
+18:55:01.054 INFO  app JavalinBookApp - Request: POST /api/books/1/comments
+18:55:01.545 INFO  app JavalinBookApp - Comment added: id=2, bookId=1, length=15
+18:55:01.559 INFO  app JavalinBookApp - Request: GET /api/books/1/comments
+18:55:02.116 INFO  app JavalinBookApp - Request: DELETE /api/books/1/comments/2
+18:55:02.586 INFO  app JavalinBookApp - Comment deleted: id=2, bookId=1
+18:55:02.597 INFO  app JavalinBookApp - Request: DELETE /api/books/1/comments/1
+18:55:02.832 WARN  app JavalinBookApp - DELETE /api/books/1/comments/1 -> 409: Comment is older than 24 hours and cannot be deleted
+18:55:02.845 INFO  app JavalinBookApp - Request: GET /api/books
+18:55:02.848 INFO  Javalin - Couldn't convert param 'size' with value 'abc' to Integer
+18:55:02.848 WARN  app JavalinBookApp - GET /api/books -> 400: Invalid parameter: [size]
+18:55:02.859 INFO  app JavalinBookApp - Request: GET /api/books/999
+18:55:03.095 WARN  app JavalinBookApp - GET /api/books/999 -> 404: Book 999 not found
